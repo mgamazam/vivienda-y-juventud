@@ -1,5 +1,7 @@
 # ¿Por qué cuesta tanto emanciparse?
 
+**Visualización interactiva:** https://mgamazam.github.io/vivienda-y-juventud/
+
 ¿Basta con tener trabajo para poder irse de casa? Este proyecto interactivo explora por qué jóvenes de 18 a 34 años en España siguen viviendo con sus progenitores y qué obstáculos encuentran quienes buscan otra vivienda.
 
 **María del Carmen Gamaza Muñoz**  
