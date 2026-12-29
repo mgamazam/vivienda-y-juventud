@@ -1,0 +1,54 @@
+<style>
+body{background:#fcf4e6;color:#163f3a;font-family:Arial,sans-serif;max-width:1380px}button,.k,nav,select,input{font-family:Arial,sans-serif}nav b,h1,h2,.big,.close em{font-family:"Arial Black",Arial,sans-serif;font-style:normal;font-weight:900;letter-spacing:-.055em}h2,.close em{font-size:clamp(31px,3.55vw,49px);line-height:1.07}.big{font-size:clamp(50px,5vw,76px)}em{font-style:normal;color:#ac4026}nav#inicio b::before{content:none}#inicio a{white-space:nowrap}@media(max-width:480px){nav#inicio{gap:6px}nav#inicio div{gap:8px}nav#inicio b{font-size:clamp(12px,3.8vw,16px);line-height:1.15}nav#inicio a{font-size:clamp(11px,3.2vw,14px)}}nav#inicio b{display:inline-flex;align-items:center;gap:9px}#inicio b svg{width:1.28em;height:1.28em;flex:none}@media(max-width:480px){nav#inicio b{gap:5px}}nav{height:68px}#viaje{height:340svh;position:relative}#escena{position:sticky;top:0;display:grid;grid-template-columns:49% 51%;height:100svh;align-items:center;padding-bottom:6svh}#arte{width:100%;display:block}#relato{padding-right:3%}#relato h1{font-size:clamp(35px,5.25vw,74px);line-height:1.01;margin:.35em 0}#relato p{max-width:445px;font-size:clamp(17px,1.42vw,21px);line-height:1.45}#relato .k{color:#973b26}#paradas{display:flex;gap:14px;flex-wrap:wrap}#paradas button{border-radius:0;font:700 13px Arial;padding:9px 0;background:none;color:#405f56;border-bottom:3px solid #d5c9b9}#paradas button[aria-current=true]{border-color:#ad4025;color:#a13922}#salto{font:bold 14px Arial;display:inline-block;margin-top:12px}#progreso{position:fixed;top:0;left:0;height:4px;background:#b54c30;z-index:5;pointer-events:none}#arte path{pointer-events:none}.cap,.extra{padding-block:clamp(44px,7vw,100px)}.close{padding-bottom:42px}
+@media(max-width:780px){#escena{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;padding:3svh 0 2svh;height:100svh}#arte{height:100%;max-height:54svh}#relato h1{font-size:clamp(30px,8.2vw,47px)}#relato p{font-size:16px;margin:10px 0}#paradas{gap:12px}#paradas button{margin:0}#salto{margin-top:9px}nav{height:54px}.k{font-size:11px}}
+@media(max-height:500px){#viaje{height:auto}#escena{position:relative;display:flex;height:auto;padding:20px 0}#arte{width:42%}#relato{width:58%}}
+@media(prefers-reduced-motion:reduce){#viaje{height:auto}#escena{position:relative;height:auto;min-height:80svh}#arte{height:auto}}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #88341f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div id="progreso"></div>
+<header id="viaje"><div id="escena">
+<div id="relato"><span class="k" id="paso">01 / Mi habitación</span>
+<h1 id="titulo">¿Por qué cuesta tanto <em>emanciparse?</em></h1>
+<p id="historia">Trabajo y sigo viviendo con mi padre. Cuando empecé a buscar casa en mi pueblo, en Cádiz, los precios superaban lo que podía pagar.</p>
+<div id="paradas" role="group" aria-label="Escenas de la introducción"><button>Habitación</button><button>Edificio</button><button>Barrio</button><button>España</button></div>
+<a id="salto" href="#convivir">Ir directamente a los datos ↓</a></div>
+<svg id="arte" viewBox="0 0 600 610" aria-hidden="true">
+<defs><clipPath id="arco"><path d="M24 560V300a276 276 0 0 1 552 0V560Z"/></clipPath>
+<linearGradient id="cielo" x2="0" y2="1"><stop stop-color="#f6c196"/><stop offset="1" stop-color="#fbe8c7"/></linearGradient>
+<g id="balcon"><path fill="#fdf1cf" d="M-5-5H71V1H-5Z"/><rect width="66" height="84" fill="#204b45"/><path d="M33 0V84M0 22H66" stroke="#f3be89" stroke-width="4"/><path d="M-8 56H74M-8 84H74" stroke="#193937" stroke-width="3"/><path d="M-6 56V84M4 56V84M14 56V84M24 56V84M34 56V84M44 56V84M54 56V84M64 56V84M73 56V84" stroke="#193937" stroke-width="2"/><path d="M-12 87H80" stroke="#fff1cd" stroke-width="6"/></g>
+<g id="maceta"><path fill="#286050" d="M0 0Q-48-16-41-55Q-11-55-1-8Q-28-76 6-84Q23-56 4-9Q14-54 49-48Q43-11 0 0"/><path fill="#ac442c" d="M-25-6H25L17 32H-17Z"/><path stroke="#f3aa77" stroke-width="6" d="M-28-5H28"/></g>
+<g id="arbol"><path fill="#28594c" d="M-33 0Q-60-20-32-53Q-36-129 1-137Q37-124 30-58Q63-12 30 0Z"/><path d="M0 12V-106M0-29L-22-61M0-55L19-77" stroke="#a9baa0" stroke-width="3" fill="none"/></g></defs>
+<g clip-path="url(#arco)"><rect width="600" height="600" fill="url(#cielo)"/>
+<g id="ciudad"><circle cx="158" cy="152" r="85" fill="#e87547"/>
+<path d="M0 305L95 232L176 280L326 207L390 279L481 217L600 279V560H0" fill="#9fb4a0"/>
+<g id="vecinos"></g>
+<g id="fachada"><path fill="#ad482f" d="M135 519V178L196 142V519Z"/><rect x="196" y="142" width="208" height="377" fill="#ee9c6e"/>
+<path fill="#ffcc94" d="M214 142V107H365V142Z"/><path fill="#b14730" d="M214 107L174 129V153L214 142Z"/>
+<path stroke="#163f3a" stroke-width="5" fill="none" d="M130 178L196 140H410M207 106H372M322 105V56M297 66H347M303 78H341"/>
+<g id="ventanas"></g>
+<path fill="#fce4b5" d="M267 272H333V338H267Z"/><path d="M300 272V338M267 290H333" stroke="#673f37" stroke-width="3"/>
+<path d="M263 268H337M260 341H340" stroke="#fff0d6" stroke-width="5"/>
+<use href="#maceta" transform="translate(321 329) scale(.23)"/>
+<path d="M270 518V474a30 30 0 0 1 60 0V518Z" fill="#163f3a"/><circle cx="315" cy="494" r="3" fill="#f6d096"/>
+</g><use href="#arbol" x="130" y="510"/><use href="#arbol" x="444" y="513"/><path d="M0 520H600V590H0Z" fill="#e8b88b"/><path d="M0 521H600" stroke="#173c39" stroke-width="4"/>
+<path d="M55 121q13-12 26 0 9-17 28-14M415 125q13-12 26 0 9-17 28-14" stroke="#173c39" fill="none" stroke-width="3"/></g>
+<g id="interior">
+<path fill="#f3cdb3" fill-rule="evenodd" d="M-200-200H800V800H-200Z M101 392V245a199 199 0 0 1 398 0V392Z"/>
+<path d="M100 396V245a200 200 0 0 1 400 0V396ZM300 46V396M105 216H495" stroke="#244842" stroke-width="12" fill="none"/>
+<path d="M64 399H536" stroke="#90402c" stroke-width="18"/>
+<path fill="#a84935" d="M-5 590V-10H195Q177 178 98 313Q136 450 130 590ZM605 590V-10H405Q423 178 502 313Q464 450 470 590Z"/>
+<path d="M149 24Q129 214 66 302L97 558M451 24Q471 214 534 302L503 558" stroke="#ce7055" stroke-width="17" fill="none"/>
+<path fill="#204943" d="M38 564Q20 478 76 471Q61 396 119 380Q209 352 251 458Q362 446 355 540V569Z"/>
+<path fill="#91aa95" d="M96 414Q146 384 215 396L235 466L129 490Z"/>
+<path fill="#d58a70" d="M57 546Q80 465 178 472L288 530V575H50Z"/><path d="M97 544Q119 497 178 478M136 560Q151 520 214 491" fill="none" stroke="#f6be91" stroke-width="6"/>
+<path fill="#683e31" d="M333 481H590V497H333ZM364 494H377V578H364ZM529 494H542V578H529Z"/>
+<use href="#maceta" transform="translate(488 435) scale(1.43)"/>
+<path d="M342 472H435M351 459H424" stroke="#f8d69c" stroke-width="11"/><path d="M344 465H434M348 452H426" stroke="#254b45" stroke-width="3"/>
+</g><g id="pais" opacity="0"><rect width="600" height="600" fill="#f6dfbc"/><g id="silueta" transform="translate(57 128) scale(.76)"/></g></g>
+<path d="M21 561H579" stroke="#173c39" stroke-width="4"/>
+<text id="piearte" x="300" y="595" text-anchor="middle" fill="#75412f" font-family="Arial" font-size="14" letter-spacing="2">01　 /　 DESDE MI VENTANA</text>
+</svg><small id="creditoMapa26" hidden style="position:absolute;bottom:1%;right:0;font:12px Arial">© EuroGeographics por los límites administrativos</small></div></header>
+
+
+

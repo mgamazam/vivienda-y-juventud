@@ -1,0 +1,113 @@
+<style>
+#capitulo7 .vineta{display:none}
+#capitulo7 h3{margin:0 0 14px;font-size:21px;line-height:1.2}
+#capitulo7 .big{margin:12px 0 0}
+#capitulo7 p{margin:10px 0}
+#tienda7{display:block;width:min(100%,385px);margin:18px auto}
+#filtro7,#grupo7{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#capitulo7 #filtro7 button,#capitulo7 #grupo7 button{padding:9px 12px}
+#grupo7:empty{display:none}
+#plano7{position:relative;aspect-ratio:1.64;border:4px solid #24463f;margin:18px 0 13px;background:#fff7e7}
+#plano7 .sala7{position:absolute;background:var(--color);display:grid;place-content:center;overflow:hidden;text-align:center;cursor:pointer;line-height:1.2;font-size:14px;color:#fffaf0;box-shadow:inset 0 0 0 1.5px #fff4df}
+#plano7 .sala7:first-child{font-size:clamp(16px,1.7vw,23px)}
+#plano7 .sala7:first-child strong{font:900 clamp(24px,3vw,44px) Arial}
+.sala7 svg{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none}
+#plano7 .activo7{outline:3px solid #172e2a;outline-offset:-4px}
+#capitulo7 #lista7 button{display:grid;align-items:center;text-align:left;grid-template-columns:14px 1fr auto;gap:8px;width:100%;background:transparent;color:#174a42;font:14px/1.3 Arial;padding:8px 4px;border-radius:0;border:0;border-bottom:1px solid #e6d9c6;box-shadow:none}
+#capitulo7 #lista7 button[aria-pressed=true]{background:#f4e4cd}
+#lista7 i{width:13px;height:13px;background:var(--color)}
+#detalle7{background:#f6ead9;font:15px/1.45 Arial;padding:12px;border-left:3px solid #a7482a;margin:12px 0}
+@media(max-width:520px){#capitulo7 #filtro7 button,#capitulo7 #grupo7 button{padding:9px 8px}#plano7{aspect-ratio:1.28}}
+@media(prefers-reduced-motion:no-preference){
+#capitulo7.entra .andar7{animation:paseo7 1.6s ease-out both}
+#capitulo7.entra .pie7{transform-origin:98px 138px;animation:paso7 .38s 4}
+#capitulo7.entra .anuncio7{animation:cartel7 .5s var(--t) both}
+#capitulo7.entra .sala7{animation:cartel7 .45s var(--t) both;transition:width .5s,height .5s,top .5s,left .5s}
+#capitulo7.entra .big{animation:cartel7 .6s .45s both}
+@keyframes paseo7{from{transform:translateX(-73px)}}
+@keyframes paso7{50%{transform:rotate(26deg)}}
+@keyframes cartel7{from{opacity:0}to{opacity:1}}
+}
+</style>
+<section class="cap" id="capitulo7"><div><span class="k">07 / La búsqueda</span>
+<h2>¿Qué frenó la mudanza?</h2>
+<p>Hasta aquí hemos hablado de quedarse en casa. ¿Qué cuentan quienes dieron el paso de buscar otra vivienda?</p>
+<div class="big" id="precio7"></div><p id="texto7"></p>
+<small>Ahora hablamos de jóvenes de 18 a 34 años que buscaron activamente otra vivienda en los últimos doce meses sin mudarse, vivieran o no con sus padres.</small>
+<svg id="tienda7" viewBox="0 0 380 205" aria-hidden="true">
+<defs><g id="ficha7"><rect width="45" height="43" rx="1" fill="#fff3db"/><path fill="#dc885a" d="M6 24V14L18 5L30 14V24Z"/><path fill="#17544c" d="M15 24V16H21V24"/><path stroke="#b65c39" stroke-width="2" d="M6 30H39M6 35H25"/></g></defs>
+<circle cx="105" cy="104" r="80" fill="#f3dbb7"/><path d="M24 181V99H52V76H92V181" fill="#efb881"/>
+<path fill="#da885c" d="M119 181V25H351V181"/><path fill="#174a42" d="M129 176V62H341V176Z"/>
+<text x="235" y="46" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" letter-spacing="3" fill="#412817">INMOBILIARIA</text>
+<path stroke="#a64728" stroke-width="7" d="M111 23H359M113 56H356"/>
+<path stroke="#f4d2a3" stroke-width="4" fill="none" d="M285 177V67H336V177M286 140H335"/>
+<path stroke="#f4d2a3" stroke-width="3" d="M293 117V132"/>
+<path fill="#fff" opacity=".09" d="M169 63H212L161 176H129ZM303 70H327L292 146V102Z"/>
+<g class="anuncio7" style="--t:.3s"><use href="#ficha7" x="137" y="71"/><use href="#ficha7" x="137" y="123"/></g>
+<g class="anuncio7" style="--t:.6s"><use href="#ficha7" x="186" y="71"/><use href="#ficha7" x="186" y="123"/></g>
+<g class="anuncio7" style="--t:.9s"><use href="#ficha7" x="235" y="71"/><use href="#ficha7" x="235" y="123"/></g>
+<path stroke="#174a42" stroke-width="4" d="M10 183H370"/>
+<g class="andar7"><g stroke="#193f3a" stroke-width="9" stroke-linecap="round"><path d="M105 137L113 177"/><path class="pie7" d="M98 138L90 177"/></g>
+<circle cx="105" cy="87" r="13" fill="#bf653e"/><path fill="#163e39" d="M116 81Q105 57 88 81L78 111H98L105 81"/>
+<path fill="#ad432a" d="M80 144L92 103Q101 94 112 102L121 144"/>
+<path stroke="#cf7447" stroke-width="7" fill="none" d="M101 107L119 121L128 102"/><rect x="73" y="121" width="27" height="23" rx="4" fill="#21554b"/><path stroke="#21554b" fill="none" stroke-width="3" d="M83 125L96 101"/></g></svg>
+<a href="#despues" style="font-size:15px">¿Y después de los 34 años? ↓</a></div>
+<div class="chart"><h3>¿Por qué no se mudaron?</h3>
+<div id="filtro7" role="group" aria-label="Comparar por"></div><div id="grupo7" role="group" aria-label="Grupo"></div>
+<small id="base7"></small>
+<div id="plano7" aria-hidden="true"></div>
+<div id="lista7"></div><div id="detalle7" aria-live="polite"></div>
+<small>Cada estancia ocupa una superficie proporcional al porcentaje ponderado. Algunas búsquedas tenían otro fin, como invertir. Los recuentos corresponden a respuestas reales.</small></div></section>
+<script>
+(()=>{
+const tablas=@@BUSCA@@,id=k=>document.getElementById(k+'7'),claves=Object.keys(tablas[0].detalle);
+const categorias=[['Todos','',[]],['Edad','edad',['18-25','26-34']],['Sexo','sexo',['Hombres','Mujeres']],['Renta','renta',['Inferior','Intermedio','Superior']]];
+const colores=['#ad492d','#dda765','#66958a','#437263','#744334','#154b43'];
+const orden=[0,5,3,2,1,4],salas=[],filas=[];
+let ficha,activo=-1;
+const pct=v=>v>0&&v<.05?'menos del 0,1 %':v.toFixed(1).replace('.',',')+' %';
+const n=x=>x.toLocaleString('de-DE');
+function mostrar(j){
+ activo=j;
+ orden.forEach(k=>{filas[k].setAttribute('aria-pressed',String(j===k));salas[k].classList.toggle('activo7',k===j)});
+ const d=ficha.detalle[claves[j]];
+ id('detalle').textContent=j<0?'Elige una estancia o un motivo de la lista para consultar las respuestas.':claves[j]+' - '+pct(d.porcentaje)+' - '+n(d.n)+' de '+n(ficha.n)+' respuestas.'+(d.n<10?' Hay muy pocos casos en este grupo.':'');
+}
+const plano='<svg viewBox="0 0 300 210" preserveAspectRatio="none" stroke="#fff1d2" stroke-width="2" fill="none" opacity=".78"><path d="M15 2H115V39H15ZM25 9H105V31H25ZM15 42V2M115 42V2M15 205V153H95V205M14 166H96M53 167V206M297 55H257V4M258 39H298M249 209V158A51 51 0 0 1 300 209"/><circle cx="160" cy="30" r="16"/><path d="M142 10H178M142 50H178M15 90V120M20 90V120"/></svg>';
+orden.forEach((j,i)=>{
+ const sala=salas[j]=document.createElement('div'),b=filas[j]=document.createElement('button');
+ sala.className='sala7';sala.style.setProperty('--t',i*.08+'s');
+ for(const el of [sala,b]){el.style.setProperty('--color',colores[j]);el.onclick=el.onpointerenter=()=>mostrar(j)}
+ b.onfocus=()=>mostrar(j);
+ b.innerHTML='<i></i><span>'+claves[j]+'</span><strong></strong>';
+ id('plano').append(sala);id('lista').append(b);
+});
+function actualizar(c,k){
+ const [,campo,grupos]=categorias[c],grupo=grupos[k];
+ ficha=tablas.find(t=>campo?t.perfil[campo]===grupo:!Object.keys(t.perfil).length);
+ const v=claves.map(key=>ficha.detalle[key].porcentaje),w=100-v[0],h=v[5]*100/w,h2=v[3]*100/w,z=100-h-h2;
+ const ancho=v[2]*100/z,otro=v[1]*100/z;
+ const cajas=[[0,0,v[0],100],[v[0]+ancho,h+h2,otro,z],[v[0],h+h2,ancho,z],[v[0],h,w,h2],[v[0]+ancho+otro,h+h2,v[4]*100/z,z],[v[0],0,w,h]];
+ orden.forEach(j=>{
+ const [x,y,a,b]=cajas[j];
+ Object.assign(salas[j].style,{left:x+'%',top:y+'%',width:a+'%',height:b+'%'});
+ salas[j].innerHTML=j===0?plano+'Precio excesivo<strong>'+pct(v[j])+'</strong>':j===5?'Otra razón<br>'+pct(v[j]):'';
+ filas[j].lastChild.textContent=pct(v[j]);
+ });
+ const perfil=['Todos los jóvenes',grupo+' años',grupo,'Renta equivalente, tramo '+grupo][c];
+ id('base').textContent=perfil+' ('+n(ficha.n)+' respuestas válidas)';
+ id('precio').textContent=pct(v[0]);
+ id('texto').textContent=c===0?'Casi siete de cada diez jóvenes que buscaron sin mudarse señalaron el precio como principal obstáculo.':'El precio fue el motivo más frecuente en este grupo. Lo señalaron '+n(ficha.detalle[claves[0]].n)+' de las '+n(ficha.n)+' personas que respondieron. El porcentaje está ponderado.';
+ mostrar(activo);
+}
+function menu(nodo,labels,fn){
+ nodo.replaceChildren();
+ labels.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{[...nodo.children].forEach(t=>t.setAttribute('aria-pressed',String(b===t)));fn(i)};nodo.append(b)});
+ nodo.firstChild.click();
+}
+menu(id('filtro'),categorias.map(c=>c[0]),c=>{
+ if(c)menu(id('grupo'),categorias[c][2].map(g=>c===1?g+' años':g),k=>actualizar(c,k));
+ else{id('grupo').replaceChildren();actualizar(0,0)}
+});
+})();
+</script>

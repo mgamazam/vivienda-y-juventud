@@ -1,0 +1,46 @@
+<style>
+.extra{padding:55px 0;border-top:1px solid #aeb9af}.extra p{max-width:720px}.extra h2{max-width:850px}.extra .duo{display:grid;grid-template-columns:1fr 1fr;gap:6%}.extra h3{line-height:1.25}.extra svg{display:block;width:100%;max-width:850px;margin:auto}.extra table{width:100%;font-size:15px;border-collapse:collapse}.extra td,.extra th{padding:8px 3px;text-align:right;border-bottom:1px solid #ccd3cb}.extra td:first-child,.extra th:first-child{text-align:left}.extra details{overflow:auto}.extra button{margin-right:5px}.extra .note{padding:18px;background:#e6ede1;border-left:4px solid #28655e}.extra circle{cursor:pointer;stroke:white;stroke-width:1.5}.extra circle:focus,.extra circle:hover{stroke:#172f30;stroke-width:4}.extra summary{padding:12px 0;font-weight:600}@media(max-width:700px){.extra .duo{display:block}.extra table{font-size:13px}}
+</style>
+<section class="extra" id="despues"><span class="k">03 / Más allá de la primera mudanza</span><h2>¿Y después de los 34?</h2>
+<p>Hasta aquí hemos hablado de jóvenes de 18 a 34 años. Para saber si el precio sigue pesando más adelante, ampliamos la mirada hasta los 44. La encuesta permite comparar dos momentos distintos.</p>
+<div class="duo"><div><h3>Al buscar otra vivienda</h3><p>¿Qué porcentaje señaló el precio como motivo principal para no mudarse?</p><div id="coste"></div><small>Entre quienes buscaron activamente sin cambiar de vivienda en los últimos doce meses (PMG6).</small></div>
+<div><h3>Al pagar el alquiler</h3><p>¿Qué porcentaje tuvo dificultades económicas para pagar el recibo?</p><div id="recibo"></div><small>Entre quienes respondieron a la pregunta sobre el alquiler de su vivienda principal en los últimos doce meses (PMG3).</small></div></div>
+<p class="note">De los 35 a los 44 años, casi siete de cada diez personas que buscaron sin mudarse señalaron el precio. Y entre quienes contestaron sobre el pago del alquiler, alrededor de una de cada ocho declaró dificultades. Son grupos distintos y no seguimos a las mismas personas a lo largo del tiempo.</p>
+<details><summary>Comparar también los requisitos de acceso</summary><p>Entre quienes buscaron sin mudarse, este porcentaje señaló que no reunía las condiciones exigidas para comprar o alquilar.</p><div id="requisitos"></div></details></section>
+<section class="extra" id="contraste"><span class="k">04 / Comparar territorios - 18–34 años</span><h2>¿Dónde pesa más el precio?</h2>
+<p>Volvemos a quienes viven con sus progenitores. Cada punto representa un territorio. Hacia la derecha aumenta el precio y hacia arriba, el porcentaje que cita esa barrera como motivo principal para quedarse.</p>
+<button id="rent">Alquiler</button><button id="buy">Compra</button>
+<p id="ejes"></p><svg id="dispersion" viewBox="0 0 640 330" aria-label="Comparación territorial de precios y motivos. Datos en la tabla inferior."></svg>
+<div class="note" id="lectura" aria-live="polite"></div><p id="hallazgo"></p>
+<small>Precios de 2025 para el conjunto del mercado observado. El alquiler es la mediana de contratos vigentes a precio de mercado. La compra se refiere a la media por metro cuadrado. Las cifras territoriales no indican cuánto pagaría cada joven ni demuestran causalidad.</small>
+<details><summary>Consultar todos los territorios y sus muestras</summary><div id="lista"></div></details></section>
+<script>
+(()=>{
+const ed=@@ED@@,z=@@ZONAS@@,id=k=>document.getElementById(k),fmt=(x,n=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:n,minimumFractionDigits:n});
+for(const [target,key] of [['coste','precio'],['recibo','pago'],['requisitos','requisitos']]){
+ id(target).innerHTML=Object.entries(ed).map(([edad,d])=>'<div class="row"><span>'+edad+' años ('+d[key].n.toLocaleString('de-DE')+' respuestas)</span><b>'+fmt(d[key].pct)+' %</b><div class="track"><i class="'+(edad==='35–44'?'hot':'')+'" style="width:'+d[key].pct+'%"></i></div></div>').join('')
+}
+let elegido='ES61';
+function dibujar(compra){
+const x=compra?'compra':'alquiler',y=compra?'barrera_compra':'barrera_alquiler',unidad=compra?' €/m²':' €/mes',max=compra?4500:900;
+const filas=Object.entries(z).filter(([k,d])=>k!=='ES'&&d[x]!=null).sort((a,b)=>a[1][x]-b[1][x]);
+if(!filas.some(([k])=>k===elegido))elegido='ES61';
+const alto=Math.ceil(Math.max(...filas.map(([k,d])=>d[y]))/5)*5+5;
+id('rent').setAttribute('aria-pressed',!compra);id('buy').setAttribute('aria-pressed',compra);
+id('ejes').textContent=compra?'↑ Falta de entrada o de requisitos hipotecarios - → Compra media (€/m²)':'↑ No puede permitirse alquilar - → Alquiler mediano (€/mes)';
+const X=v=>64+v/max*536,Y=v=>275-v/alto*240;
+let s='';
+for(let i=0;i<=alto;i+=alto>25?10:5)s+='<path stroke="#c3cabe" d="M64 '+Y(i)+'H606"/><text x="54" text-anchor="end" y="'+(Y(i)+5)+'">'+i+' %</text>';
+for(let i=0;i<=max;i+=max/3)s+='<text x="'+X(i)+'" y="306" text-anchor="middle">'+i+' €</text>';
+s+='<path d="M64 '+Y(z.ES[y])+'H606" stroke="#a63d25" stroke-dasharray="5 5"/>';
+for(const [k,d] of filas)s+='<circle tabindex="0" role="button" aria-label="'+d.nombre+'" data-code="'+k+'" cx="'+X(d[x])+'" cy="'+Y(d[y])+'" r="7"><title>'+d.nombre+'</title></circle>';
+const svg=id('dispersion');svg.innerHTML='<g font-size="16" fill="#173c39">'+s+'</g>';
+function ver(k){elegido=k;const d=z[k];id('lectura').innerHTML='<b>'+d.nombre+'</b> - '+fmt(d[x],compra?0:2)+unidad+' - '+fmt(d[y])+' % ('+d.PMG8.n+' respuestas de convivencia). Línea discontinua de España: '+fmt(z.ES[y])+' %.';for(const c of svg.querySelectorAll('circle')){c.setAttribute('fill',c.dataset.code===k?'#b34828':'#205b55');c.setAttribute('r',c.dataset.code===k?10:7)}}
+for(const c of svg.querySelectorAll('circle')){c.onclick=c.onfocus=c.onmouseenter=()=>ver(c.dataset.code);c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();c.onclick()}}}
+ver(elegido);
+id('lista').innerHTML='<table><tr><th>Territorio</th><th>Precio'+unidad+'</th><th>Motivo</th><th>n convivencia</th>'+(compra?'':'<th>n alquiler</th>')+'</tr>'+filas.map(([k,d])=>'<tr><td>'+d.nombre+'</td><td>'+fmt(d[x],compra?0:2)+'</td><td>'+fmt(d[y])+' %</td><td>'+d.PMG8.n+'</td>'+(compra?'':'<td>'+d.hogares+'</td>')+'</tr>').join('')+'</table>';
+id('hallazgo').textContent=(compra?'En Andalucía, el ':'En Andalucía, el ')+fmt(z.ES61[y])+' % cita esta barrera, frente al '+fmt(z.ES30[y])+' % en Madrid. '+(compra?'Ceuta y Melilla carecen de precio de compra en esta fuente.':'Los alquileres de Ceuta y Melilla se estiman con solo 33 y 41 hogares. Interpreta estas cifras con cautela.');
+}
+id('rent').onclick=()=>dibujar(false);id('buy').onclick=()=>dibujar(true);dibujar(false);
+})();
+</script>

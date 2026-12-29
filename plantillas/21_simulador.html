@@ -1,0 +1,192 @@
+<style>
+#simula{display:block}
+#simula>p{max-width:760px}
+#escenario11,.final11{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:start;margin:28px 0}
+#escenario11>*{min-width:0}
+#simula #zona{margin:5px 0;width:100%}
+#simula .cont11{display:grid;grid-template-columns:minmax(0,1fr) 119px;align-items:center;margin:15px 0;gap:4px 12px}
+#simula .cont11[hidden],#simula [hidden]{display:none}
+#simula .cont11 label{font:bold 15px Arial;margin:0}
+#simula .cont11 input[type=number]{width:100%;text-align:right;padding:7px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+#simula input[type=range]{width:100%;grid-column:1/-1;accent-color:#17534a;cursor:pointer;margin:0;border:0;padding:0;min-height:24px}
+#simula button{padding:10px 12px;font-size:14px}
+#simula button[aria-pressed=false],#simula #reset11{color:#174a42;background:#e8e5d8}
+#simula button:focus-visible,#simula input:focus-visible{outline:2px solid #a7482a;outline-offset:3px}
+#modo11{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}
+#simula summary{cursor:pointer;font-weight:bold;margin:22px 0 8px}
+#simula details{font-size:15px}
+#simula article{padding:clamp(16px,2.4vw,32px)}
+#casa11{display:block;width:min(100%,360px);margin:0 auto 15px}
+#casa11 .piso11,#casa11 .ala11,#casa11 .lateral11,#casa11 .llave11{opacity:0}
+#casa11[data-tam="2"] .ala11,#casa11[data-tam="3"] .ala11,#casa11[data-tam="3"] .lateral11,#casa11[data-tam="4"] .piso11,#casa11[data-tam="4"] .ala11,#casa11[data-tam="4"] .lateral11,#casa11.listo11 .llave11{opacity:1}
+#casa11 .puerta11{transform-box:fill-box;transform-origin:left}
+#casa11.listo11 .puerta11{transform:scaleX(.22)}
+#casa11.listo11 .vent11{fill:#ffe28c}
+#simula dl{margin:0}#simula dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid #dedacc;font-size:15px}
+#simula dd{margin:0;font-weight:bold;text-align:right}
+#simula #plazo11{display:block;font:bold clamp(24px,2.35vw,36px)/1.15 Arial;color:#a33f24;margin:6px 0 12px;letter-spacing:-.03em}
+#simula #comparar11{font-size:15px;background:#e2ecdf;padding:12px;border-left:3px solid #28655e}
+#simula #tiempo{font-size:14px;margin-top:18px}
+#linea11{position:relative;margin:32px 10px 0}
+#simula #mes11{display:block;position:relative;z-index:1}
+#cursor11{position:absolute;top:-24px;left:100%;width:36px;height:20px;transform:translateX(-50%);pointer-events:none}
+#marcas11{position:relative;margin:0 10px;height:0;pointer-events:none}
+#marcas11 span{position:absolute;transform:translateX(-50%);font-size:12px;border-top:2px solid #17534a;padding-top:2px}
+#hitos11{display:flex;justify-content:space-between}
+#simula #saldo11{display:block;text-align:center;font:bold 15px/1.35 Arial;padding:12px 0}
+.final11{align-items:center;padding:40px 0;border-top:1px solid #aeb9af;color:#174a42}
+.final11 svg{display:block;width:100%}
+.final11 h2{font-size:clamp(28px,3vw,42px);line-height:1.05}
+@media(max-width:780px){#escenario11,.final11{display:block}.final11 svg{max-width:360px;margin:auto}#simula article{margin-top:24px}}
+@media(prefers-reduced-motion:no-preference){
+#casa11 .puerta11,#casa11 .vent11,#casa11 .llave11,#casa11 .piso11,#casa11 .lateral11,#casa11 .ala11{transition:transform .65s,opacity .45s,fill .5s}
+.construir11 .obra11{animation:sube11 .65s var(--t) both;transform-box:fill-box;transform-origin:bottom}
+.construir11 #cursor11{animation:avance11 1.6s ease-out both}
+@keyframes sube11{from{transform:translateY(9px) scaleY(.1);opacity:0}to{transform:none;opacity:1}}
+@keyframes avance11{from{left:0}}
+}
+</style>
+<main id="simula"><span class="k">11 / Tu simulación</span>
+<h2>¿Cuánto tardarías en reunir la entrada?</h2>
+<p>Después de recorrer España, volvamos a hacer cuentas. Elige dónde te gustaría vivir y prueba cómo cambia el plazo si ya tienes algo ahorrado o si ahorras con otra persona.</p>
+<div id="escenario11"><div>
+<label for="zona">¿Dónde quieres comprar?</label><select id="zona"></select><small id="detalle"></small>
+<div id="campos11"></div>
+<div id="modo11" role="group" aria-label="Forma de ahorro"><button>En solitario</button><button>Entre dos</button></div>
+<div id="dinero11"></div>
+<button id="reset11">Restablecer valores</button>　<a href="#mapa">Volver al mapa ↑</a>
+<details><summary>¿Cómo se ha calculado?</summary>
+<p>Multiplicamos la superficie por el precio medio de compra por metro cuadrado del territorio en 2025. Aplicamos el porcentaje de entrada y restamos los ahorros iniciales.</p>
+<p>Dividimos lo pendiente entre el ahorro mensual y redondeamos al siguiente mes completo. Entre dos, sumamos las aportaciones mensuales y contamos los ahorros iniciales una sola vez.</p>
+<p>El cálculo parte de precios y aportaciones constantes. No incluye impuestos, gastos de compra, intereses ni requisitos de financiación. Reunir la entrada no garantiza obtener una hipoteca.</p></details>
+</div>
+<article id="tarjeta11">
+<svg id="casa11" viewBox="0 0 380 205" aria-hidden="true">
+<defs><g id="marco11"><rect class="vent11" width="25" height="32" fill="#204b45"/><path stroke="#fff1d2" stroke-width="2" d="M12 0V32M0 13H25"/><path stroke="#ac452b" stroke-width="4" d="M-3 33H28"/></g>
+<g id="oro11" fill="none" stroke="#d88a21" stroke-width="5"><circle cx="10" cy="10" r="7"/><path d="M17 10H42M38 10V18M30 10V16"/></g></defs>
+<circle cx="182" cy="108" r="93" fill="#f3dbb7"/><circle cx="274" cy="48" r="26" fill="#ed9360"/>
+<path stroke="#174a42" stroke-width="4" d="M8 188H372"/>
+<g class="obra11" style="--t:0s"><g class="ala11"><path fill="#de8a60" d="M239 186V115H319V186Z"/><path stroke="#a6482c" stroke-width="8" d="M239 115H324"/><use href="#marco11" x="271" y="133"/></g>
+<g class="lateral11"><path fill="#de8a60" d="M61 186V115H141V186Z"/><path stroke="#a6482c" stroke-width="8" d="M57 115H141"/><use href="#marco11" x="83" y="133"/></g>
+<path fill="#eeb27d" d="M120 186V101L190 62L260 101V186Z"/></g>
+<g class="obra11" style="--t:.3s"><path fill="none" stroke="#a4472c" stroke-width="10" d="M111 107L190 58L269 107"/>
+<g class="piso11"><path fill="#efb17f" d="M126 102V55L190 17L254 55V102Z"/><path stroke="#a4472c" fill="none" stroke-width="9" d="M118 59L190 15L262 59M116 102H264"/><use href="#marco11" x="150" y="56"/><use href="#marco11" x="205" y="56"/></g></g>
+<g class="obra11" style="--t:.6s"><use href="#marco11" x="133" y="125"/><use href="#marco11" x="222" y="125"/>
+<path fill="#ffe288" d="M170 186V141a20 20 0 0 1 40 0V186Z"/><g class="puerta11"><path fill="#154940" d="M170 186V141a20 20 0 0 1 40 0V186Z"/><circle cx="202" cy="159" r="3" fill="#ffd47d"/></g></g>
+<g class="obra11" style="--t:.85s"><use href="#arbol" transform="translate(39 180) scale(.65)"/><use href="#maceta" transform="translate(339 167) scale(.58)"/></g>
+<use class="llave11" href="#oro11" transform="translate(174 150) rotate(-23) scale(.8)"/>
+</svg>
+<div id="resultado" aria-live="polite"></div>
+<div id="tiempo" hidden><label for="mes11">Explora el ahorro mes a mes</label><div id="linea11"><svg id="cursor11" viewBox="0 0 46 22" aria-hidden="true"><use href="#oro11"/></svg><input id="mes11" type="range" min="0" step="1"></div>
+<div id="marcas11" aria-hidden="true"></div><div id="hitos11"><span>Hoy</span><span id="fin11"></span></div><output id="saldo11" for="mes11"></output></div>
+<small>Estimación con precios medios de 2025. Parte de un ahorro constante y excluye impuestos, gastos e intereses.</small>
+</article></div></main>
+<section class="final11" id="cierre"><div id="habitacion11"></div><div><span class="k">De vuelta a mi ventana</span>
+<p>Vuelvo a mirar por la misma ventana desde la que empezó esta historia.</p>
+<p>Quería saber si lo que me ocurría a mí también les pasaba a otras personas. Hoy sé que cuatro de cada diez jóvenes que trabajan y siguen viviendo con sus padres señalan una dificultad económica como principal motivo.</p>
+<p>La próxima vez que abra un portal inmobiliario y vuelva a hacer cuentas, sabré que hay muchas personas al otro lado de otras ventanas haciéndose la misma pregunta.</p>
+<h2>¿Cuándo podré tener un lugar propio?</h2>
+<a href="#inicio"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#d77e52" d="M3 11L13 3L23 11V24H3Z"/><path fill="#174a42" d="M9 24V17a4 4 0 0 1 8 0V24Z"/><path stroke="#a63d25" fill="none" stroke-width="3" d="M1 12L13 2L25 12"/></svg>Volver a mi ventana</a></div></section>
+<!--LOGICA-->
+const campos11=[
+ ['metros','Superficie (m²)',80,1,500,1],
+ ['entrada','Entrada (%)',20,0,100,1],
+ ['inicial11','Ahorros iniciales (€)',0,0,150000,.01],
+ ['ahorro','Tu ahorro mensual (€)',300,0,3000,.01],
+ ['otro11','Ahorro mensual de la otra persona (€)',300,0,3000,.01]
+];
+let pareja11=false,estado11;
+const moneda11=c=>num(c/100)+' €';
+function plazo11(m){
+ if(!Number.isFinite(m))return 'Sin ahorro mensual';
+ if(!m)return 'Entrada cubierta';
+ const a=Math.floor(m/12),r=m%12;
+ return [a?num(a)+(a===1?' año':' años'):'',r?r+(r===1?' mes':' meses'):''].filter(Boolean).join(' y ');
+}
+for(const [id,nombre,valor,min,max,paso] of campos11){
+ const fila=document.createElement('div');fila.className='cont11';
+ fila.innerHTML='<label for="'+id+'">'+nombre+'</label><input id="'+id+'" type="number" min="'+min+'" max="'+(paso===1?max:100000000)+'" step="'+paso+'" value="'+valor+'"><input type="range" aria-label="'+nombre+'" min="'+min+'" max="'+max+'" step="'+paso+'" value="'+valor+'">';
+ el(paso===1?'campos11':'dinero11').append(fila);
+ const n=el(id),r=fila.lastChild;
+ n.oninput=()=>{if(n.validity.valid&&n.value!==''){r.max=Math.max(max,n.valueAsNumber);r.value=n.value}actualiza()};
+ r.oninput=()=>{n.value=r.value;actualiza()};
+}
+function calcular11(p,m,e,i,a,b){
+ const precio=p*m*100,entrada=p*m*e,pendiente=Math.max(0,entrada-i);
+ const meses=x=>pendiente===0?0:x>0?Math.ceil(pendiente/x):Infinity;
+ return {precio,entrada,pendiente,i,aporte:a+b,solo:meses(a),fin:meses(a+b)};
+}
+function mostrarMes11(){
+ const m=el('mes11').valueAsNumber,s=estado11;
+ el('cursor11').style.left=(100*m/s.fin)+'%';
+ const texto=(m?plazo11(m):'Hoy')+' - '+moneda11(s.i+m*s.aporte)+' acumulados';
+ el('saldo11').textContent=texto;el('mes11').setAttribute('aria-valuetext',texto);
+}
+el('mes11').oninput=()=>{el('cursor11').style.animation='none';mostrarMes11()};
+el('mes11').onpointerdown=()=>el('cursor11').style.animation='none';
+function actualiza(){
+ const d=datos[zona.value],casa=el('casa11'),res=el('resultado');
+ for(const p of svg.children)p.classList.toggle('activo',p.dataset.k===zona.value);
+ el('detalle').textContent=d.compra?'Precio medio de compra de '+num(d.compra)+' €/m²':'Precio de compra no disponible.';
+ el('otro11').parentElement.hidden=!pareja11;
+ [...el('modo11').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(!!j===pareja11)));
+ el('tiempo').hidden=true;casa.classList.remove('listo11');
+ if(!d.compra){res.textContent='No hay precio de compra para este territorio. Elige otro para simular.';return}
+ for(const [id,nombre] of campos11){
+ if(id==='otro11'&&!pareja11)continue;
+ const n=el(id);
+ if(!n.value||!n.validity.valid){res.textContent=nombre+' - Introduce un valor entre '+n.min+' y '+n.max+(n.step==='1'?' sin decimales.':' con un máximo de dos decimales.');return}
+ }
+ const [m,e,i,a,b]=campos11.map(([id,,,,,paso])=>Math.round(el(id).valueAsNumber*(paso===1?1:100)));
+ casa.dataset.tam=m<=50?1:m<=90?2:m<=120?3:4;
+ const s=estado11=calcular11(d.compra,m,e,i,a,pareja11?b:0);
+ casa.classList.toggle('listo11',!s.pendiente);
+ let html='<dl>'+[['Precio estimado',s.precio],['Entrada necesaria',s.entrada],['Falta por ahorrar',s.pendiente],['Ahorro mensual'+(pareja11?' conjunto':''),s.aporte]].map(([l,c])=>'<div><dt>'+l+'</dt><dd>'+moneda11(c)+'</dd></div>').join('')+'</dl><p>Tiempo para reunir la entrada</p><strong id="plazo11">'+plazo11(s.fin)+'</strong>';
+ if(!s.pendiente)html+='<p>Ya cubres la entrada de este escenario. La simulación no evalúa si te concederían la hipoteca ni incluye los gastos de compra.</p>';
+ else if(!Number.isFinite(s.fin))html+='<p>Para alcanzar el objetivo necesitas una aportación mensual superior a cero.</p>';
+ else{
+ if(pareja11)html+='<p id="comparar11">'+(!Number.isFinite(s.solo)?'Con tu aportación actual en solitario no alcanzarías la entrada.':s.solo===s.fin?'El plazo en meses completos es el mismo que en solitario.':'En solitario tardarías '+plazo11(s.solo)+'. Entre dos, '+plazo11(s.solo-s.fin)+' menos.')+'</p>';
+ el('tiempo').hidden=false;el('mes11').max=s.fin;el('mes11').value=s.fin;
+ const marcas=el('marcas11');marcas.replaceChildren();
+ const paso=s.fin>12000?s.fin:s.fin<24?Math.max(1,Math.ceil(s.fin/4)):12*Math.ceil(s.fin/48);
+ for(let mes=paso;mes<s.fin*.70;mes+=paso){
+ const tick=document.createElement('span');tick.style.left=(100*mes/s.fin)+'%';
+ tick.textContent=s.fin<24?mes+' m':num(mes/12)+(mes===12?' año':' años');marcas.append(tick);
+ }
+ el('fin11').textContent=num(s.fin)+(s.fin===1?' mes':' meses');mostrarMes11();
+ }
+ res.innerHTML=html;
+}
+[...el('modo11').children].forEach((b,j)=>b.onclick=()=>{pareja11=!!j;actualiza()});
+el('reset11').onclick=()=>{
+ for(const [id,,valor,,max] of campos11){const n=el(id);n.value=valor;n.nextSibling.max=max;n.nextSibling.value=valor}
+ pareja11=false;zona.value='ES61';actualiza();pintar10();
+};
+actualiza();
+if('IntersectionObserver' in window){
+ const anim11=new IntersectionObserver(items=>{for(const e of items)if(e.intersectionRatio>=.3){e.target.classList.add('construir11');anim11.unobserve(e.target)}},{threshold:.3});
+ anim11.observe(el('casa11'));anim11.observe(el('linea11'));
+}
+const vuelta11=el('arte').cloneNode(true);
+vuelta11.removeAttribute('id');vuelta11.querySelector('#pais').remove();
+for(const k of ['interior','ciudad']){
+ const g=vuelta11.querySelector('#'+k);g.removeAttribute('style');g.removeAttribute('transform');
+}
+const ciudad25=vuelta11.querySelector('#ciudad');
+ciudad25.setAttribute('transform','translate(48 95) scale(.84)');
+ciudad25.insertAdjacentHTML('beforebegin','<rect class="cielo25" width="600" height="600" fill="url(#ocaso25)"/>');
+const sol25=ciudad25.querySelector('circle');
+sol25.setAttribute('class','sol25');sol25.setAttribute('cx',201);sol25.setAttribute('cy',54);sol25.setAttribute('r',42);sol25.setAttribute('fill','#ffcc80');
+ciudad25.querySelector('path').setAttribute('fill','#577676');
+vuelta11.querySelector('#fachada').removeAttribute('style');
+vuelta11.querySelector('#fachada rect').setAttribute('fill','#c57958');
+const ventanas25=vuelta11.querySelector('#ventanas');
+for(let j=0;j<2;j++)for(let x of [214,346]){
+ const delay=1.1+j*.35+(x===214?.3:0);
+ ventanas25.insertAdjacentHTML('beforeend','<g transform="translate('+x+' '+(162+92*j)+') scale(.67)"><use href="#balcon"/><rect class="luz25" style="--t:'+delay+'s" x="3" y="3" width="60" height="50" fill="#ffe29d"/><path d="M33 0V54M0 22H66" stroke="#674338" stroke-width="4"/></g>');
+}
+vuelta11.querySelector('#piearte').textContent='11　 /　 DE VUELTA A MI VENTANA';
+for(const nodo of vuelta11.querySelectorAll('[id]'))nodo.removeAttribute('id');
+vuelta11.querySelector('defs').innerHTML='<linearGradient id="ocaso25" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#215661"/><stop offset=".23" stop-color="#6f8684"/><stop offset=".47" stop-color="#f39a69"/><stop offset="1" stop-color="#ffe2a9"/></linearGradient>';
+vuelta11.insertAdjacentHTML('beforeend','<use class="oro25" href="#oro11" transform="translate(513 459) scale(1.22)"/>');
+el('habitacion11').append(vuelta11);

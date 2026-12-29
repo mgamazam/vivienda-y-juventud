@@ -1,0 +1,60 @@
+<style>
+.cap{--c:#174a42;--r:#a43f25;scroll-margin-top:12px}
+.cap>div,.chart{min-width:0}.cap h2{max-width:16ch}.cap .chart{padding:clamp(16px,2.4vw,36px);background:#fffaf1;border:1px solid #e6d9c6;border-radius:20px;box-shadow:0 6px 0 #e9dac54d}
+.cap .chart button{padding:10px 15px;font-size:14px}.cap .chart button[aria-pressed=false]{background:#eee9dd}.cap .chart button:hover{outline:2px solid #9a6f53;outline-offset:1px}
+.cap .mini,.cap small{color:#405951}.cap details{margin-top:16px}.cap summary{font-weight:bold;font-size:15px}.cap .big{font-variant-numeric:tabular-nums}
+#pictobtn{text-align:center;margin-bottom:12px}
+#personas{position:relative;max-width:344px;background:#edd4b4;padding:15px 15px 12px;gap:clamp(3px,.5vw,7px);border-top:6px solid #a7482a;border-bottom:7px solid #a7482a;box-shadow:inset 0 5px #dca882;margin-top:35px}
+#personas:before{content:'';position:absolute;top:-23px;left:8%;width:21%;height:17px;background:#ce7954;box-shadow:112px 5px #dca882}
+#personas i,#personas i.sin{clip-path:none;aspect-ratio:1/1.1;height:auto;background:#164a43;color:#ffdea3;border-radius:45% 45% 0 0;position:relative;display:block}
+#personas i.sin{background:#f9edda;color:#a49c8d;box-shadow:inset 0 0 0 1px #bcaa93}
+#personas i:before,#personas i:after{content:'';position:absolute;background:currentColor;left:36%;width:28%;border-radius:50%;height:26%;top:20%}
+#personas i:after{top:50%;left:21%;width:58%;height:38%;border-radius:50% 50% 0 0}
+#barras .track,.cap .track{height:13px;border-radius:3px;background:#ebe6da;overflow:hidden}
+#barras .hot{background:repeating-linear-gradient(120deg,#a64129 0 7px,#c45c3c 7px 10px)}
+#barras .row{margin:18px 0}.row b,.pares{font-variant-numeric:tabular-nums}
+.vineta{display:block;width:min(92%,285px);margin:28px 0 0;overflow:visible}
+#comparar .doble{display:block;font-size:14px}#comparar .doble b{display:inline-block;margin:0 14px 6px 0}#comparar .doble b:before{content:'● ';font-size:16px}#comparar .doble b+b:before{content:'◆ '}
+#dobles .pares{border-color:#e2d9cb;padding:11px 0}#dobles .doble div{display:grid;grid-template-columns:16px 1fr 62px;align-items:center;font-size:14px;text-align:right;gap:4px}#dobles .doble div:before{content:'●';text-align:left;color:#215b52}#dobles .doble div+div:before{content:'◆';color:#ae452c}#dobles .doble i{border-radius:1px;height:9px}
+#dobles .pares[aria-expanded=true]{background:#f7e5d6;padding-inline:0;box-shadow:8px 0 #f7e5d6,-8px 0 #f7e5d6}
+#dobles .pares{cursor:pointer}#dobles .pares:focus-visible{outline:2px solid #215b52}
+#dobles .brecha{display:none;font-size:13px;color:#89331e;font-weight:bold}
+#dobles [aria-expanded=true] .brecha{display:block;margin-top:6px}
+
+.cap .line{height:4px}.line i{outline:2px solid #fffaf1}.cap .line i+i{top:2px}
+@media(min-width:781px){.cap>div:first-child{position:sticky;top:6vh;align-self:flex-start}}
+@media(max-width:780px){.cap .chart{margin-top:22px}.vineta{width:180px;margin:18px auto}.cap .chart button{font-size:13px;padding:10px 11px}.cap h2{max-width:none}#personas:before{box-shadow:82px 5px #dca882}}
+@media(prefers-reduced-motion:no-preference){
+ .entra .vineta{animation:llegar .6s ease-out both}
+ .entra .vineta .obj{animation:subir .7s .15s ease-out both}
+ .entra .track i,.entra .doble i{transform-origin:left;animation:barra .65s ease-out both}
+ .entra .matrix td{animation:llegar .5s ease-out both}
+ .entra .line i{animation:aparecer .4s ease both}
+ .entra #personas i{animation:subir .32s ease-out both;animation-delay:calc(var(--fila,0)*45ms)}
+ @keyframes aparecer{from{opacity:0}to{opacity:1}}
+ @keyframes llegar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes subir{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+</style>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const escenas=[
+'<path fill="#d87850" d="M37 73L114 25L183 73V121H37Z"/><path fill="#f3b582" d="M114 25L181 69V121H114Z"/><path d="M29 77L114 21L192 75" stroke="#15493f" stroke-width="6" fill="none"/><path fill="#214d46" d="M71 121V88a16 16 0 0 1 32 0V121Z"/><g class="obj"><path fill="#fff1c8" d="M130 75h27v28h-27Z"/><path stroke="#193e39" stroke-width="3" d="M143 75v28M130 89h27"/></g>',
+'<g class="obj" fill="none" stroke="#a9442a" stroke-width="11"><circle cx="92" cy="63" r="31"/><path d="M115 84l63 28 8-16m-28 7 6-14"/></g><path fill="#244f46" d="M73 33Q66 9 29 13Q36 43 73 33M67 36Q32 24 22 58Q48 68 67 36"/>',
+'<path fill="#d87850" d="M23 119V52L73 19L125 52V119Z"/><path fill="#ecad79" d="M109 119V34L156 9L209 34V119Z"/><g fill="#17483f"><path d="M49 120V78a19 19 0 0 1 38 0v42Z"/><path d="M140 120V63a19 19 0 0 1 38 0v57Z"/></g><g class="obj" fill="#ffda91"><circle cx="77" cy="92" r="3"/><circle cx="168" cy="87" r="3"/></g>',
+'<rect x="44" y="46" width="147" height="74" rx="8" fill="#a84329"/><path fill="#d8835e" d="M44 58H191L172 88H64Z"/><path d="M97 46V30H139V46" stroke="#19473e" stroke-width="7" fill="none"/><rect class="obj" x="109" y="79" width="18" height="16" rx="3" fill="#ffdf92"/>',
+'<path fill="#26594e" d="M39 77H170V120H39Z"/><path fill="#d17957" d="M57 35H187V77H57Z"/><path fill="#fff0d3" d="M65 48H181V64H65ZM45 89H163V106H45Z"/><g class="obj" fill="#f1ad49" stroke="#a4492e" stroke-width="3"><circle cx="163" cy="92" r="27"/><circle cx="163" cy="92" r="19"/></g>',
+'<path d="M36 120V53a33 33 0 0 1 66 0v67M125 120V53a33 33 0 0 1 66 0v67" fill="#22584d"/><g class="obj" fill="#f7be85"><circle cx="69" cy="65" r="14"/><circle cx="158" cy="65" r="14"/><path d="M44 119V104a25 24 0 0 1 50 0v15M133 119V104a25 24 0 0 1 50 0v15"/></g>',
+'<path fill="#d7825b" d="M47 120V64L97 29L148 64V120Z"/><path fill="#fff1cb" d="M76 120V88H114V120Z"/><g class="obj" stroke="#174940" fill="none" stroke-width="9"><circle cx="127" cy="61" r="41"/><path d="M158 89L195 119"/></g>'
+];
+const caps=all('.cap');
+caps.forEach((s,i)=>{
+ if(escenas[i])s.firstElementChild.insertAdjacentHTML('beforeend','<svg class="vineta" viewBox="0 0 240 136" aria-hidden="true"><circle cx="117" cy="68" r="61" fill="#f4ddbc"/>'+escenas[i]+'<path d="M15 121H221" stroke="#17483f" stroke-width="3"/></svg>');
+});
+const iluminar=()=>all('#personas i').forEach((el,i)=>el.style.setProperty('--fila',Math.floor(i/10)));
+iluminar();new MutationObserver(iluminar).observe($('#personas'),{childList:true});
+caps.forEach((s,i)=>{if(!s.id)s.id='capitulo'+(i+1)});
+})();
+</script>

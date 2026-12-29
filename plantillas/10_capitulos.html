@@ -1,0 +1,54 @@
+<style>
+#personas{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:350px;margin:auto}#personas i{height:27px;background:currentColor;clip-path:polygon(40% 0,60% 0,67% 12%,59% 26%,77% 33%,81% 65%,69% 65%,65% 100%,53% 100%,50% 70%,47% 100%,35% 100%,31% 65%,19% 65%,23% 33%,41% 26%,33% 12%)}#personas .sin{color:#bcbaaF}.matrix{width:100%;border-spacing:4px;table-layout:fixed}.matrix td,.matrix th{padding:10px 3px;text-align:center;font-size:15px}.matrix td b{font-size:21px;display:block}.matrix th:first-child{text-align:left}.doble{display:grid;grid-template-columns:1fr 1fr;gap:12px}.doble i{display:block;height:10px;background:#215b52;margin:5px 0}.doble div+div i{background:#ae452c}.doble small{display:block}.pares{padding:10px 0;border-bottom:1px solid #ccc}.pares b{font-size:15px}.mini{font-size:14px}.line{background:#d5d4cb}#comparar .chart,#genero .chart{min-width:0}
+</style>
+<section class="cap" id="convivir"><div><span class="k">01 / El hogar familiar</span><h2>¿Cuántos seguimos en casa?</h2><div id="casa" aria-live="polite"></div><small>Estimación propia de la ECV 2025. Edad al finalizar el año. Cada ventana representa aproximadamente un punto porcentual.</small></div>
+<div class="chart"><div id="pictobtn"><button>18–34 años</button> <button>18–25</button> <button>26–34</button></div><div id="personas" aria-hidden="true"></div><p class="mini">En verde, con al menos un progenitor identificado en el hogar. En gris, sin ese vínculo registrado.</p><details><summary>¿Cómo sabemos quién vive con sus padres?</summary><p>Comprobamos si el padre o la madre figuran en el mismo hogar mediante PB160 y PB170. La ausencia de ese vínculo no demuestra independencia económica. Este cálculo propio puede diferir del publicado por el INE por la definición de edad y convivencia.</p><p>Hay 180 jóvenes con vínculo registrado sin respuesta sobre el motivo y 8 con respuesta sin vínculo identificado. Para estudiar los motivos usamos las respuestas válidas de cada pregunta.</p></details></div></section>
+<!--EDAD-->
+<section class="cap" id="comparar"><div><span class="k">03 / Dos edades</span><h2>La razón más frecuente cambia</h2><p>De los 18 a los 25 años, la respuesta más habitual es que aún no se han planteado independizarse. Entre los 26 y los 34, pasa a primer lugar el coste del alquiler.</p><p>El ahorro también gana peso. Un 3,0 % del primer grupo dice que está ahorrando para mudarse, frente al 12,7 % del segundo.</p><small>Se comparan dos grupos de personas, sin seguir sus trayectorias individuales.</small></div><div class="chart"><div class="doble"><b>18 a 25 años</b><b style="color:#a63d25">26 a 34 años</b></div><small>Explora cada motivo para ver la diferencia entre grupos.</small><div id="dobles"></div><small>Porcentajes ponderados por grupo de edad. Escala de 0 a 60 %.<br>Respondieron 5.728 jóvenes de 18 a 25 años y 2.636 de 26 a 34 años.</small></div></section>
+<!--RENTA-->
+<section class="cap" id="rentas"><div><span class="k">05 / Recursos familiares</span><h2>¿Qué cambia con la renta del hogar?</h2><p>Esperábamos que las dificultades económicas fueran más frecuentes en los hogares con menos recursos. Esa pauta se observa entre los más jóvenes, pero cambia a partir de los 26 años.</p><p id="rlectura"></p><small>La renta equivalente tiene en cuenta cuántas personas viven en el hogar y sus edades. No mide el sueldo del joven.</small></div><div class="chart"><div id="rbtn"><button>Todos</button> <button>Solo quienes trabajan</button></div><div id="matriz" aria-live="polite"></div><small>Porcentaje que cita alquiler, entrada o hipoteca. Un tono más oscuro indica un porcentaje mayor. La escala de color es la misma en ambas vistas.</small><details><summary>¿Cómo se forman los grupos?</summary><p>Ordenamos a la población de 18 a 34 años por renta equivalente anual de 2024 y la dividimos en tres grupos de igual peso poblacional. Los cortes aproximados son 16.020 € y 25.191 €. Se mantienen fijos al filtrar.</p></details></div></section>
+<section class="cap" id="genero"><div><span class="k">06 / Mujeres y hombres</span><h2>¿La diferencia es siempre la misma?</h2><p id="glectura"></p><p>Elige una situación para comparar las respuestas por edad. Las cifras muestran el motivo principal de quienes conviven con sus progenitores, no la proporción que ha conseguido emanciparse.</p><small>La encuesta recoge dos categorías de sexo. Las diferencias observadas no permiten atribuir causas ni establecer significación estadística.</small></div><div class="chart"><div id="gbtn"><button>Todos</button> <button>Solo quienes trabajan</button></div><div id="gpares" aria-live="polite"></div><small>● Hombres &nbsp; ■ Mujeres - Escala de 0 a 60 %. Las cifras entre paréntesis indican respuestas válidas.</small></div></section>
+<!--JS-->
+<script>
+(()=>{
+const casas=@@CASAS@@,tablas=(@@TABLES@@).tablas,et=id=>document.getElementById(id),pc=v=>v.toFixed(1).replace('.',',')+' %';
+function f(p){return tablas.find(t=>t.pregunta==='PMG8'&&Object.keys(p).length===Object.keys(t.perfil).length&&Object.keys(p).every(k=>t.perfil[k]===p[k]))}
+function botones(id,fn){let bs=[...et(id).children];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)});bs[0].click()}
+botones('pictobtn',i=>{const d=Object.values(casas)[i];et('casa').innerHTML='<div class="big">'+pc(d.pct)+'</div><p>convive con al menos uno de sus progenitores según los vínculos registrados en la encuesta.</p><p>Base de '+d.n.toLocaleString('de-DE')+' personas.</p>';et('personas').innerHTML=Array.from({length:100},(_,j)=>'<i class="'+(j<Math.round(d.pct)?'con':'sin')+'"></i>').join('')});
+const edades=['18-25','26-34'],perfiles=edades.map(edad=>f({edad}));
+
+const filasEdad=et('dobles');
+filasEdad.innerHTML=Object.keys(perfiles[0].detalle).map(k=>{
+ const valores=perfiles.map(t=>t.detalle[k].porcentaje);
+ const diferencia=valores[1]-valores[0];
+ const nota=Math.abs(diferencia).toFixed(1).replace('.',',')+' puntos porcentuales '+(diferencia>0?'más':'menos')+' en el grupo de 26 a 34 años';
+ const barras=valores.map((v,i)=>{
+ const maximo=Math.max(...Object.values(perfiles[i].detalle).map(d=>d.porcentaje));
+ return '<div><i style="width:'+v/0.6+'%"></i>'+(v===maximo?'<strong>'+pc(v)+'</strong>':pc(v))+'</div>';
+ }).join('');
+ return '<div class="pares" role="button" tabindex="0" aria-expanded="false" aria-label="'+k+'. De 18 a 25 años, '+pc(valores[0])+'. De 26 a 34 años, '+pc(valores[1])+'. '+nota+'"><b>'+k+'</b><div class="doble">'+barras+'</div><span class="brecha">'+nota+'</span></div>';
+}).join('');
+function mostrarEdad(fila){
+ for(const el of filasEdad.children) el.setAttribute('aria-expanded',String(el===fila));
+}
+for(const fila of filasEdad.children){
+ fila.onpointerenter=e=>{if(e.pointerType==='mouse')mostrarEdad(fila)};
+ fila.onpointerleave=e=>{if(e.pointerType==='mouse')mostrarEdad(null)};
+ fila.onfocus=()=>{if(fila.matches(':focus-visible'))mostrarEdad(fila)};
+ fila.onblur=()=>mostrarEdad(null);
+ fila.onclick=()=>mostrarEdad(fila);
+ fila.onkeydown=e=>{
+ if(e.key==='Escape')mostrarEdad(null);
+ if(['Enter',' '].includes(e.key)){e.preventDefault();mostrarEdad(fila.getAttribute('aria-expanded')==='true'?null:fila)}
+ };
+}
+
+botones('rbtn',i=>{
+ const base=i?{empleo:'Trabaja'}:{};
+ et('matriz').innerHTML='<table class="matrix"><caption>Motivos económicos por renta y edad</caption><tr><th>Renta</th><th>18–25</th><th>26–34</th></tr>'+['Inferior','Intermedio','Superior'].map(renta=>'<tr><th>'+renta+'</th>'+edades.map(edad=>{const t=f({...base,edad,renta}),v=t.principal.porcentaje;return '<td style="background:hsl(172 42% '+(94-(v-20)*1.12)+'%);color:#082c28"><b>'+pc(v)+'</b>n = '+t.n+'</td>'}).join('')+'</tr>').join('')+'</table>';
+ et('rlectura').textContent=i?'Entre quienes trabajan y tienen de 26 a 34 años, el tramo intermedio alcanza el 48,0 %, frente al 43,1 % del inferior y el 39,9 % del superior.':'De 26 a 34 años, la cifra más alta se observa en el tramo intermedio (49,8 %). La distancia con el superior es de 8,1 puntos porcentuales.'});
+botones('gbtn',i=>{
+ et('glectura').textContent=i?'Entre quienes trabajan, las mujeres declaran estas barreras con más frecuencia en ambos grupos de edad. La diferencia es mayor de los 18 a los 25 años.':'En conjunto las cifras están muy próximas. Al separar por edad, el porcentaje es algo mayor entre los hombres de 18 a 25 y entre las mujeres de 26 a 34.';
+ et('gpares').innerHTML=[null,...edades].map(edad=>{let [a,b]=['Hombres','Mujeres'].map(sexo=>f({...i?{empleo:'Trabaja'}:{},...edad?{edad}:{},sexo}));let x=a.principal.porcentaje,y=b.principal.porcentaje;return '<h3>'+(edad||'18–34')+' años</h3><div class="pair"><span>● '+pc(x)+' ('+a.n+')</span><span>■ '+pc(y)+' ('+b.n+')</span></div><div class="line"><i style="left:'+x/0.6+'%"></i><i style="left:'+y/0.6+'%"></i></div>'}).join('')})
+})();
+</script>

@@ -1,0 +1,20 @@
+<style>
+.salto29{position:fixed;top:6px;left:8px;z-index:99999;background:#fff9ef;color:#174a42;font:bold 16px Arial;padding:12px;transform:translateY(-180%)}
+.salto29:focus{transform:none}
+html body :is(a,button,summary,input,select,[tabindex]):focus-visible{outline:3px solid #123b35!important;outline-offset:2px!important;box-shadow:0 0 0 6px #fff9ef!important}
+@media(prefers-reduced-motion:reduce){html,body *{scroll-behavior:auto!important}}
+</style>
+<script>
+(()=>{
+const menu=document.querySelector('#abrir24');
+document.querySelector('#indice29').onclick=()=>menu.click();
+document.addEventListener('focusin',e=>{
+ const t=e.target;
+ if(!t.matches(':focus-visible')||t.closest('dialog,#barra24,.salto29'))return;
+ requestAnimationFrame(()=>{
+ const r=t.getBoundingClientRect();
+ if(r.top<65&&r.height<innerHeight-80)t.scrollIntoView({block:'center',behavior:'instant'})
+ })
+});
+})();
+</script>

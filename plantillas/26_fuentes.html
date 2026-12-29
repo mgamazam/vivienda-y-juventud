@@ -1,0 +1,143 @@
+<style>
+#metodologia{padding-block:clamp(42px,6vw,80px);color:#163f3a}
+#metodologia h2{margin:12px 0}
+#metodologia>p{margin:12px 0 28px}
+#metodologia details{border-top:1px solid #c9bcaa;overflow:visible}
+#metodologia details:last-child{border-bottom:1px solid #c9bcaa}
+#metodologia summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 4px;font:bold clamp(17px,1.65vw,22px)/1.2 Arial}
+#metodologia summary::-webkit-details-marker{display:none}
+#metodologia summary:after{content:'+';font:normal 28px Arial;color:#a23f26;margin-left:auto}
+#metodologia details[open] summary:after{content:'−'}
+#metodologia summary:hover,#metodologia details[open] summary{color:#943b24}
+#metodologia summary svg{width:37px;height:37px;flex-shrink:0;margin:0}
+#metodologia summary span{color:#a44028;font-size:14px}
+.cuerpo26{margin:0 6% 30px 87px;max-width:880px;font-size:16px;line-height:1.55}
+#metodologia .cuerpo26 p{margin:8px 0 13px;max-width:none}
+.cuerpo26 h3{margin:20px 0 6px;font-size:18px}
+.cuerpo26 h3:first-child{margin-top:0}
+.cuerpo26 li{margin:8px 0}
+.cuerpo26 a{font-weight:bold;text-decoration-color:#ad452b;text-underline-offset:3px}
+#metodologia .cuerpo26 table{width:100%;margin:16px 0;font-size:15px}
+#metodologia .cuerpo26 :is(td,th){text-align:left;padding:9px 10px;vertical-align:top}
+#metodologia th{background:#e5e9d9}
+#metodologia th:first-child{width:30%}
+#metodologia .formula26{padding:14px 18px;background:#f4dfc8;border-left:3px solid #a7482a}
+.flujo26{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;counter-reset:fase}
+.flujo26 li{background:#e6ecdf;color:#174a42;font:bold 14px Arial;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;counter-increment:fase}
+.flujo26 li:before{content:counter(fase);color:#983a23}
+#fuentes{background:#153f3a;color:#fff4df;box-shadow:0 0 0 100vmax #153f3a;clip-path:inset(0 -100vmax);padding:48px 0 0;border:0}
+#creditos26{display:grid;grid-template-columns:1fr 1fr;gap:5%;font-size:15px;line-height:1.55}
+#fuentes h2{font-size:clamp(25px,2.6vw,34px);line-height:1.15;margin:0 0 16px}
+#fuentes .k,#fuentes a{color:#ffc49c}
+#fuentes p{margin:10px 0}
+#fuentes a{font-weight:bold}
+#fuentes{overflow:hidden} #barrio26{display:block;width:100%;height:auto;margin-top:24px}
+@media(max-width:780px){
+#metodologia summary{gap:9px;padding:16px 0}
+#metodologia summary svg{width:28px;height:28px}
+.cuerpo26{margin:0 0 22px}
+#metodologia .cuerpo26 :is(td,th){font-size:14px;padding:8px 5px}
+#creditos26{display:block}#creditos26>div+div{margin-top:26px}
+#barrio26{width:170%;margin-left:-35%}
+}
+@media(prefers-reduced-motion:no-preference){#metodologia details[open] .cuerpo26{animation:llegar .25s ease both}}
+</style>
+<section class="extra" id="metodologia" aria-labelledby="tit26">
+<span class="k">Metodología y fuentes</span>
+<h2 id="tit26">Detrás de los datos</h2>
+<p>¿Quién respondió a cada pregunta? ¿Cómo se han calculado las cifras? Abre los apartados que quieras consultar.</p>
+<details><summary><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#edb681" d="M4 10H32V37H4Z"/><path fill="#1e5249" d="M10 3H28L36 11V31H10Z"/><path fill="#ac482c" d="M28 3V11H36Z"/><path stroke="#fff4dd" stroke-width="2" d="M15 14H29M15 19H31M15 24H24"/></svg><span>01</span>Fuentes de información</summary>
+<div class="cuerpo26">
+<h3>Instituto Nacional de Estadística (INE)</h3>
+<p>La Encuesta de Condiciones de Vida (ECV) de 2025 aporta los datos de las personas y de sus hogares. Las preguntas sobre convivencia, búsqueda de vivienda y pago del alquiler pertenecen al módulo sobre dificultades de acceso a la vivienda.</p>
+<p><a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176807&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736195153">Microdatos y diseños de registro</a> (seleccionar 2025, ficheros transversales) y <a href="@@ECV@@">resultados del módulo de vivienda</a>.</p>
+<h3>Colegio de Registradores</h3>
+<p>Para la compra se ha utilizado el precio medio en euros por metro cuadrado de la columna general, que reúne vivienda nueva y usada. Los datos corresponden a España y a las 17 comunidades autónomas.</p>
+<a href="@@COMPRA@@">Estadística Registral Inmobiliaria, Anuario 2025, página 25</a>
+<h3>Eurostat GISCO</h3>
+<p>El mapa utiliza los límites regionales NUTS de nivel 2 de 2024. Los códigos territoriales permiten vincular las cifras con las 17 comunidades y las dos ciudades autónomas. Canarias se ha desplazado para facilitar la lectura.</p>
+<p><a href="@@GEO@@">Cartografía en GeoJSON</a> y <a href="@@USO@@">condiciones de uso de GISCO</a>. © EuroGeographics por los límites administrativos.</p>
+</div></details>
+<details><summary><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#e7ae7b" d="M2 4H38L25 20H15Z"/><path fill="#174a42" d="M9 13H31L23 23V32L17 36V23Z"/><path stroke="#a64728" stroke-width="3" d="M2 5H38"/></svg><span>02</span>Preparación de los datos</summary>
+<div class="cuerpo26">
+<ol class="flujo26"><li>Unir ficheros</li><li>Seleccionar edades</li><li>Validar respuestas</li><li>Calcular indicadores</li><li>Relacionar territorios</li></ol>
+<p>Con Python se han relacionado los cuatro ficheros transversales del INE. Los ficheros D y H describen los hogares y los ficheros R y P, a las personas. Se han comprobado los identificadores, los vínculos familiares y las categorías válidas de cada pregunta para evitar duplicados y separar las ausencias de respuesta de los casos no aplicables.</p>
+<p>La edad se calcula restando el año de nacimiento a 2025. El estudio principal compara dos grupos de edad al finalizar el año, de 18 a 25 y de 26 a 34 años. El capítulo 8 añade el grupo de 35 a 44 años para las preguntas de búsqueda y pago del alquiler.</p>
+<table><caption>Personas de 18 a 34 años en la muestra, sin ponderar</caption><thead><tr><th>Personas</th><th>Grupo</th></tr></thead><tbody>
+<tr><td>11.047</td><td>Muestra principal con peso personal positivo</td></tr>
+<tr><td>8.364</td><td>Respondieron por qué conviven con sus progenitores</td></tr>
+<tr><td>3.014</td><td>Trabajan y forman parte del grupo anterior</td></tr>
+<tr><td>1.240</td><td>Buscaron sin mudarse y explicaron por qué</td></tr></tbody></table>
+<p>Los grupos se solapan. Hay 815 personas que respondieron tanto a la pregunta sobre convivencia como a la de búsqueda sin mudanza.</p>
+<p>En el primer capítulo se identifica la convivencia mediante los vínculos familiares. Hay 180 personas con un progenitor identificado y sin respuesta sobre el motivo, y ocho con respuesta pero sin ese vínculo registrado. Por eso cada gráfico usa su propia base.</p>
+</div></details>
+<details><summary><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#e5aa70" d="M4 22H12V34H4Z"/><path fill="#174a42" d="M16 12H24V34H16Z"/><path fill="#ae4728" d="M28 4H36V34H28Z"/><path stroke="#174a42" stroke-width="2" d="M1 35H39"/></svg><span>03</span>Indicadores y cálculos</summary>
+<div class="cuerpo26">
+<h3>¿Qué cuenta como motivo económico?</h3>
+<p>Se agrupan tres respuestas de PMG8. El código 2 corresponde a no poder pagar el alquiler, el 3 a no poder afrontar la entrada y el 4 a no cumplir las condiciones para obtener una hipoteca. Estar ahorrando (código 5) se conserva como un motivo distinto. En la comparación territorial de compra se suman solo los códigos 3 y 4.</p>
+<h3>¿Por qué ponderar las respuestas?</h3>
+<p>Cada participante representa a un número diferente de personas de la población. Para calcular porcentajes se utiliza el peso personal PB040, siempre dentro del mismo grupo y de la misma pregunta.</p>
+<p class="formula26">Porcentaje = 100 × suma de los pesos de quienes indican el motivo / suma de los pesos de todas las respuestas válidas del grupo.</p>
+<p>Por ejemplo, 1.235 de las 3.014 personas que trabajan y respondieron sobre convivencia señalaron un motivo económico. Al aplicar los pesos, el porcentaje estimado es del 40,5 %.</p>
+<h3>Renta equivalente del hogar</h3>
+<p>Se divide la renta disponible del hogar de 2024 (HY020) entre sus unidades de consumo (HX240). La escala OCDE modificada asigna una unidad al primer adulto, 0,5 a cada persona adicional de 14 años o más y 0,3 a cada menor de 14 años.</p>
+<p class="formula26">Con 30.000 € anuales, una persona sola tendría una renta equivalente de 30.000 €. Para dos adultos sería de 20.000 € y para dos adultos con un menor de 14 años, de unos 16.667 €.</p>
+<p>Se ordena a la población de 18 a 34 años por renta equivalente y se divide en tres grupos de igual peso poblacional. Los dos cortes son aproximadamente 16.020 € y 25.191 € al año. Se mantienen al aplicar filtros.</p>
+<h3>Alquiler, búsqueda y pago</h3>
+<p>La mediana mensual del alquiler se calcula con 3.660 hogares con alquiler o realquiler a precio de mercado (HH021 = 3), importe positivo y peso de hogar positivo. Cada hogar aparece una sola vez. Ordenados los importes, se toma el primero que alcanza la mitad del peso acumulado total.</p>
+<p>Para estudiar la búsqueda sin mudanza se seleccionan quienes vivían en la misma vivienda doce meses antes y buscaron activamente (PMG4 y PMG5 iguales a 1). Se consideran las respuestas válidas de PMG6, donde el código 1 identifica el precio excesivo. En PMG3 se compara el sí (1) con el total de respuestas válidas, sí o no (1 y 6).</p>
+<h3>Diccionario de variables utilizadas</h3>
+<table><thead><tr><th>Código INE</th><th>Uso en el proyecto</th></tr></thead><tbody>
+<tr><td>DB030, HB030</td><td>Identificadores del hogar</td></tr>
+<tr><td>RB030, PB030</td><td>Identificadores personales. Los dos últimos dígitos distinguen a cada persona dentro del hogar.</td></tr>
+<tr><td>PB140</td><td>Año de nacimiento</td></tr>
+<tr><td>PB150</td><td>Sexo registrado</td></tr>
+<tr><td>PB160, PB170</td><td>Identificadores del padre y de la madre</td></tr>
+<tr><td>PL032</td><td>Actividad actual declarada. El código 1 incluye empleo asalariado y por cuenta propia.</td></tr>
+<tr><td>HY020, HX240</td><td>Renta disponible anual del hogar y unidades de consumo</td></tr>
+<tr><td>DB040</td><td>Región de residencia</td></tr>
+<tr><td>HH021, HH060</td><td>Régimen de tenencia e importe del alquiler actual</td></tr>
+<tr><td>PB040, DB090</td><td>Factores de ponderación personal y del hogar, respectivamente</td></tr>
+<tr><td>PMG3</td><td>Dificultad económica para pagar el alquiler de la vivienda principal en los últimos doce meses</td></tr>
+<tr><td>PMG4</td><td>Residencia en la misma vivienda que doce meses antes</td></tr>
+<tr><td>PMG5</td><td>Búsqueda activa de otro alojamiento en los últimos doce meses</td></tr>
+<tr><td>PMG6</td><td>Motivo principal para no haber cambiado de vivienda</td></tr>
+<tr><td>PMG8</td><td>Motivo principal para convivir con el padre o la madre</td></tr>
+</tbody></table></div></details>
+<details><summary><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#eab078" d="M6 17L20 6L34 17V35H6Z"/><path fill="#174a42" d="M15 35V26a5 5 0 0 1 10 0V35Z"/><path stroke="#aa412a" stroke-width="4" fill="none" d="M2 19L20 4L38 19"/></svg><span>04</span>Funcionamiento del simulador</summary>
+<div class="cuerpo26"><ol>
+<li>El precio medio de compra del territorio se multiplica por la superficie elegida.</li>
+<li>Se aplica el porcentaje de entrada y se restan los ahorros iniciales. Si la entrada ya está cubierta, quedan cero euros pendientes.</li>
+<li>Se divide lo pendiente entre el ahorro mensual y se redondea hacia arriba a meses completos. Entre dos, se suman las dos aportaciones mensuales y se cuentan los ahorros iniciales una sola vez.</li>
+</ol>
+<p class="formula26">En Andalucía, 80 m² a 1.940 €/m² suponen 155.200 €. La entrada del 20 % es de 31.040 €. Partiendo de cero, a 300 € al mes se necesitan 104 meses. Con dos aportaciones de 300 €, el plazo baja a 52 meses.</p>
+<p>Si queda dinero pendiente y el ahorro mensual es cero, no se puede estimar un plazo finito. En Ceuta y Melilla falta el precio de compra en la fuente utilizada.</p>
+<p>La simulación mantiene constantes los precios y las aportaciones. Excluye gastos, impuestos, intereses y la evaluación de la financiación. Reunir la entrada no garantiza la concesión de una hipoteca.</p></div></details>
+<details><summary><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" style="fill:#1e5249;stroke:none;cursor:default"/><path d="M20 17V30" stroke="#fff2d6" stroke-width="4"/><circle cx="20" cy="11" r="2.5" style="fill:#f4b17e;stroke:none;cursor:default"/></svg><span>05</span>Limitaciones del análisis</summary>
+<div class="cuerpo26"><ul>
+<li><b>Edad y convivencia.</b> El diseño de PMG8 menciona de 17 a 34 años. Aquí se usan respuestas válidas de personas de 18 a 34 años al cierre de 2025. La estimación de convivencia por vínculos puede diferir de las cifras publicadas por el INE. Vivir fuera del hogar familiar tampoco demuestra independencia económica.</li>
+<li><b>Comparaciones.</b> La encuesta retrata grupos distintos en un momento concreto. Las diferencias son descriptivas. No se han calculado intervalos de confianza ni se pueden establecer causas o trayectorias individuales.</li>
+<li><b>Recursos y sexo.</b> La renta familiar incluye ingresos de otros miembros. No mide la capacidad de ahorro personal. El análisis por sexo se limita a las dos categorías del fichero.</li>
+<li><b>Muestras pequeñas.</b> En empleo y convivencia territorial se destacan grupos de menos de 150 respuestas como precaución editorial. En Ceuta y Melilla la mediana del alquiler se basa en 33 y 41 hogares, respectivamente.</li>
+<li><b>Territorio y precios.</b> Las cifras regionales pueden ocultar grandes diferencias entre municipios. Los contratos de alquiler vigentes pueden tener precios distintos a las ofertas actuales.</li>
+<li><b>Búsqueda.</b> Algunas personas buscaban una vivienda para otro uso, como inversión. Por eso no todas las búsquedas reflejan intentos de emancipación.</li>
+</ul></div></details>
+</section>
+<footer id="fuentes"><div id="creditos26"><div><h2>¿Por qué cuesta tanto emanciparse?</h2>
+<p>Un proyecto de visualización de datos de<br><b>María del Carmen Gamaza Muñoz</b></p>
+<p>M2.859 - Visualización de datos<br>Universitat Oberta de Catalunya</p></div>
+<div><span class="k">Sobre el proyecto</span>
+<p>Preparación y análisis de datos con Python. Visualizaciones e ilustraciones desarrolladas con HTML, CSS, JavaScript y SVG.</p>
+<p>Se ha utilizado ChatGPT con Codex como apoyo en el análisis, la programación, las ilustraciones y la revisión de los textos.</p>
+<a href="#metodologia">Consultar las fuentes</a> &nbsp; <a href="#inicio">Volver al inicio ↑</a></div></div>
+<svg id="barrio26" viewBox="0 0 1200 146" aria-hidden="true">
+<defs>
+<pattern id="ed26" width="47" height="42" patternUnits="userSpaceOnUse"><path fill="#f3b77b" d="M12 30V17a8 8 0 0 1 16 0V30Z"/><path stroke="#31635a" stroke-width="2" d="M20 9V30M12 18H28"/></pattern>
+<g id="casa26"><path fill="#347166" d="M0 146V75H100V146Z"/><path fill="#ffdb9a" d="M12 103V90a8 8 0 0 1 16 0V103ZM72 103V90a8 8 0 0 1 16 0V103Z"/><path fill="#153f3a" d="M38 146V111a12 12 0 0 1 24 0V146Z"/><path fill="#d87950" d="M-5 75L50 42L105 75Z"/></g>
+<g id="bloque26"><rect width="141" y="0" height="146" fill="#285d54"/><rect width="141" y="0" height="122" fill="url(#ed26)"/><path stroke="#df9563" stroke-width="5" d="M-5 1H146"/></g></defs>
+<path fill="#214f48" d="M0 146V101H95V44H204V62H330V25H470V83H607V60H784V99H905V47H1024V73H1200V146Z"/>
+<use href="#bloque26" x="202" y="29"/><use href="#bloque26" x="821" y="14"/><use href="#bloque26" x="510" y="52"/>
+<use href="#casa26" x="68"/><use href="#casa26" x="331"/><use href="#casa26" x="654"/><use href="#casa26" x="976"/>
+<use href="#arbol" transform="translate(184 148) scale(.56)"/><use href="#arbol" transform="translate(466 148) scale(.76)"/><use href="#arbol" transform="translate(795 148) scale(.65)"/><use href="#arbol" transform="translate(1113 148) scale(.94)"/>
+</svg></footer>
+

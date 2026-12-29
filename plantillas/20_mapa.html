@@ -1,0 +1,189 @@
+<style>
+#mapa,#simula{padding:48px 0;border-top:1px solid #aeb9af;color:#174a42}
+#mapa h2,#simula h2{margin:12px 0;line-height:1.04}
+#mapa p,#simula p{margin:12px 0}
+#mapa small,#simula small{display:block;font:14px/1.5 Arial;color:#405951}
+#op10,#modo10,#ver10,#islas10{display:flex;flex-wrap:wrap;gap:6px}
+#op10{justify-content:space-between;margin:22px 0 12px;gap:12px}
+#mapa button{padding:10px 13px;font-size:14px}
+#mapa button[aria-pressed=false]{background:#e8e4d7;color:#174a42}
+#mapa button:focus-visible,#mapa select:focus-visible,#mapa a:focus-visible{outline:3px solid #bc5434;outline-offset:3px}
+#mapa #ver10 button{border:1px solid #37675e}
+#mapa #ver10 button[aria-pressed=false]{background:transparent}
+#desc10{max-width:820px;line-height:1.45}
+#grid10,#simula{display:grid;grid-template-columns:58% 38%;gap:4%;align-items:start}
+#grid10{margin:20px 0 0}
+#grid10>*{min-width:0}
+#panel10,#simula article{box-sizing:border-box;width:100%;margin:0;background:#fffaf1;border:1px solid #e6d9c6;border-radius:20px;padding:clamp(16px,2vw,28px);box-shadow:0 6px 0 #e9dac54d}
+#panel10{position:sticky;top:15px}
+#panel10 select,#simula select{display:block;width:100%;margin:6px 0 18px;font-size:16px;padding:10px}
+#panel10 h3{margin:10px 0;font-size:23px}
+#valor10{display:block;font:bold clamp(28px,3vw,44px) Arial;color:#a63d25;letter-spacing:-.04em}
+#panel10 dl{margin:14px 0}
+#panel10 dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #e6d9c6;padding:8px 0;font-size:15px}
+#panel10 dd{margin:0;font-weight:bold;text-align:right}
+#paso10{display:block;padding:13px;border-radius:12px;color:#fffaf1;background:#174a42;font:bold 16px/1.35 Arial;text-align:center;text-decoration:none;margin-top:18px}
+#paso10:hover{background:#983f29}
+#espana10{display:block;width:100%;overflow:visible}
+#espana10 path{stroke:#fffaf1;stroke-width:1.7;cursor:pointer}
+#espana10 path:is(.activo,:focus-visible,:hover){stroke:#102e2a;stroke-width:3.5;outline:none}
+#espana10 path:focus-visible{stroke-dasharray:6 2}
+#lienzo10{position:relative}
+#islas10{justify-content:end;margin-top:6px}
+#mapa #islas10 button{padding:6px 10px;border:1px solid #8e9f91;font-size:13px}
+#esc10{display:flex;gap:10px;align-items:center;font-size:13px;margin:12px 0}
+#banda10{height:12px;flex:1;border-radius:3px}
+#pista10{background:#e4ecdf;border-left:3px solid #22594d;padding:10px 12px;margin:14px 0;font-size:15px}
+#mapa .fila10{display:grid;grid-template-columns:33% 1fr 25%;width:100%;text-align:left;align-items:center;color:#174a42;border-radius:0;background:none;font:14px Arial;padding:9px 5px;gap:0;border-bottom:1px solid #dedacc}
+#mapa .fila10[aria-pressed=true]{background:#f4dfc8}
+.fila10 b{text-align:right}
+.fila10 i{position:relative;height:12px;background:#ece9df;margin:0 6px}
+.fila10 em{position:absolute;height:100%;background:#28665c}
+.fila10 i:after{content:'';position:absolute;left:var(--ref);top:-5px;height:22px;border-left:2px dashed #633d27}
+#anim10{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+#anim10 svg{position:absolute;width:27%;top:33%;opacity:0}
+#anim10 svg:first-child{left:16%;color:#a63d25}
+#anim10 svg:last-of-type{left:57%;color:#174a42}
+#simula label{display:block;margin:12px 0}
+#simula input{font-size:16px}
+#simula #detalle{font-size:15px}
+#simula #resultado{margin-top:20px}
+#simula #resultado strong{font-size:26px}
+@media(max-width:800px){#grid10,#simula{display:block}#panel10,#simula article{margin-top:20px;position:static}#mapa button{font-size:13px;padding:9px}#mapa .fila10{font-size:12px}#mapa,#simula{padding:32px 0}}
+@media(prefers-reduced-motion:no-preference){
+#espana10 path{transition:fill .55s}
+.viaje10 #espana10{animation:espana10 1.65s both}
+.viaje10 #anim10 svg{animation:casas10 1.85s both}
+.viaje10 #panel10{animation:ficha10 .55s 1.15s both}
+.pin10{position:absolute;width:18px;height:18px;box-sizing:border-box;border:3px solid white;box-shadow:0 2px 6px #163c3855;border-radius:50% 50% 0 50%;background:#a63d25;opacity:0;animation:pin10 1.25s 1.45s both}
+@keyframes pin10{0%,100%{opacity:0;transform:translate(-50%,-100%) rotate(45deg) scale(.5)}35%,70%{opacity:1;transform:translate(-50%,-100%) rotate(45deg)}}
+@keyframes espana10{0%,15%{opacity:0;transform:scale(1.22)}65%{opacity:1;filter:sepia(.9)}100%{opacity:1;filter:none;transform:none}}
+@keyframes casas10{0%,18%{opacity:1;transform:none}78%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.17)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.09)}}
+@keyframes ficha10{from{opacity:0;translate:0 10px}}
+}
+</style>
+<section id="mapa"><span class="k">10 / El mapa de España</span>
+<h2>¿Y si vivieras en otro lugar?</h2>
+<p>En el mapa reunimos los tres motivos económicos que hemos visto por separado. Elige tu comunidad y compárala con el conjunto de España.</p>
+<div id="op10"><div id="modo10" role="group" aria-label="Indicador"><button>Motivos económicos</button><button>Alquiler</button><button>Compra</button><button>Diferencia con España</button></div>
+<div id="ver10" role="group" aria-label="Representación"><button>Mapa</button><button>Clasificación</button></div></div>
+<p id="desc10"></p>
+<div id="grid10"><div>
+<div id="geo10"><div id="lienzo10">
+<svg id="espana10" viewBox="0 0 640 470" role="group" aria-label="Comunidades y ciudades autónomas de España"></svg>
+<div id="anim10" aria-hidden="true"></div></div>
+<div id="islas10"></div><div id="esc10"><span></span><i id="banda10"></i><span></span></div>
+<small id="clave10"></small>
+<div id="pista10"></div>
+<small>Canarias aparece desplazada. © EuroGeographics por los límites administrativos.</small></div>
+<div id="orden10" hidden><small id="nota10"></small><div id="filas10"></div></div>
+</div>
+<aside id="panel10"><label>Elige un territorio<select id="sel10"></select></label>
+<div id="ficha10" aria-live="polite"></div><a id="paso10" href="#simula"></a></aside></div>
+</section>
+<main id="simula"><div><span class="k">11 / Tu simulación</span><h2>¿Cuánto tardarías en reunir la entrada?</h2>
+<p>Elige el tamaño de la vivienda y cuánto podrías ahorrar cada mes. Empezamos por el territorio que has seleccionado en el mapa.</p>
+<label>Territorio <select id="zona"></select></label><div id="detalle" aria-live="polite"></div>
+<a href="#mapa">↑ Volver al mapa</a></div><article>
+<!--LOGICA-->
+const mapa10=el('mapa'),sel10=el('sel10'),lista10=Object.keys(datos).filter(k=>k!=='ES').sort((a,b)=>datos[a].nombre.localeCompare(datos[b].nombre,'es'));
+const nombres10=k=>datos[k].nombre.replace('Ciudad Autónoma de ','').replace('Comunidad de Madrid','Madrid').replace('Comunidad Foral de ','').replace('Principado de ','');
+const modos10=[...el('modo10').children],vistas10=[...el('ver10').children];
+let ind10=0,tabla10=false;
+const valor10=(k,i=ind10)=>[datos[k].PMG8.porcentaje,datos[k].alquiler,datos[k].compra,datos[k].PMG8.porcentaje-datos.ES.PMG8.porcentaje][i];
+const uno10=v=>v.toFixed(1).replace('.',',');
+const etiqueta10=(v,i=ind10)=>v==null?'Sin dato':i===0?uno10(v)+' %':i===3?(v>0?'+':'')+uno10(v)+' pp':num(v)+(i===1?' €/mes':' €/m²');
+const limites10=[[20,45],[350,800],[800,4200],[-12,12]];
+const tono10=(t)=>{
+ const a=ind10===0?[218,237,221]:ind10===3?[251,242,219]:[255,226,187],b=ind10===0||ind10===3&&t<.5?[12,86,76]:[158,53,28];
+ const r=ind10===3?Math.abs(2*t-1):Math.max(0,Math.min(1,t));
+ return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*r)).join(',')+')';
+};
+const rutas10={};
+function pista10(k){
+ el('pista10').textContent=k?nombres10(k)+' - '+etiqueta10(valor10(k)):'Selecciona un territorio en el mapa o en la lista.';
+}
+function escoge10(k){
+ zona.value=k;actualiza();pintar10();
+}
+for(const k of lista10)sel10.add(new Option(nombres10(k),k));
+sel10.add(new Option('España','ES'));
+sel10.onchange=()=>escoge10(sel10.value);
+zona.addEventListener('change',()=>{actualiza();pintar10()});
+for(const f of mapa.features){
+ const k=f.id,p=document.createElementNS(svg.namespaceURI,'path');
+ const point=([x,y])=>k==='ES70'?[5+(x+18.3)*21,455-(y-27.5)*27]:[12+(x+9.5)*44,8+(44-y)*56];
+ p.setAttribute('d',f.geometry.coordinates.flat().map(r=>'M'+r.map(point).join('L')+'Z').join(''));
+ p.setAttribute('fill-rule','evenodd');p.dataset.k=k;p.setAttribute('tabindex','0');p.setAttribute('role','button');
+ p.onfocus=p.onpointerenter=()=>pista10(k);p.onblur=p.onpointerleave=()=>pista10(zona.value);
+ p.onclick=()=>escoge10(k);p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();escoge10(k)}};
+ svg.append(p);rutas10[k]=p;
+}
+for(const k of ['ES70','ES53','ES63','ES64']){
+ const b=document.createElement('button');b.textContent=nombres10(k);b.dataset.k=k;b.onclick=()=>escoge10(k);el('islas10').append(b);
+}
+const filas10={};
+for(const k of lista10){
+ const b=filas10[k]=document.createElement('button');b.className='fila10';b.onclick=()=>escoge10(k);
+ b.innerHTML='<span>'+nombres10(k)+'</span><i><em></em></i><b></b>';
+}
+function pintar10(){
+ const k=zona.value,d=datos[k],v=valor10(k),es=valor10('ES'),dif=v-es,[lo,hi]=limites10[ind10],precio=ind10===1||ind10===2;
+ sel10.value=k;
+ modos10.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===ind10)));
+ vistas10.forEach((b,j)=>b.setAttribute('aria-pressed',String(!!j===tabla10)));
+ el('geo10').hidden=tabla10;el('orden10').hidden=!tabla10;
+ el('desc10').textContent=[
+ 'Porcentaje de jóvenes de 18 a 34 años que viven con sus progenitores y citan el alquiler, la entrada o la hipoteca como principal motivo.',
+ 'Alquiler mensual mediano de los hogares con contratos vigentes a precio de mercado. ECV 2025, INE.',
+ 'Precio medio de compra por metro cuadrado en 2025. Colegio de Registradores. En gris, Ceuta y Melilla, sin precio disponible.',
+ 'Diferencia en puntos porcentuales (pp) entre el porcentaje de jóvenes que cita motivos económicos en cada territorio y el de España ('+uno10(datos.ES.PMG8.porcentaje)+' %).'][ind10];
+ const orden=lista10.slice().sort((a,b)=>(valor10(b)??-Infinity)-(valor10(a)??-Infinity));
+ for(const key of orden){
+ const val=valor10(key),p=rutas10[key],b=filas10[key],color=val==null?'#c5c6bf':tono10((val-lo)/(hi-lo));
+ p.style.fill=color;p.setAttribute('aria-label',nombres10(key)+' - '+etiqueta10(val));p.setAttribute('aria-pressed',String(key===k));
+ b.setAttribute('aria-pressed',String(key===k));b.lastChild.textContent=etiqueta10(val);
+ const bar=b.querySelector('em');
+ b.style.setProperty('--ref',100*es/hi+'%');
+ bar.style.left=(ind10===3?50+Math.min(0,val)*50/hi:0)+'%';
+ bar.style.width=(val==null?0:Math.abs(val)*(ind10===3?50:100)/hi)+'%';
+ bar.style.background=ind10===3&&val>0||precio?'#aa492d':'#23675b';
+ if(ind10===3)b.style.setProperty('--ref','50%');
+ }
+ if(el('filas10').dataset.vista!==String(ind10)){
+ el('filas10').replaceChildren(...orden.map(key=>filas10[key]));el('filas10').dataset.vista=ind10;
+ }
+ for(const b of el('islas10').children)b.setAttribute('aria-pressed',String(b.dataset.k===k));
+ el('nota10').textContent='La línea discontinua marca el valor nacional - '+etiqueta10(es);
+ el('esc10').firstChild.textContent=etiqueta10(lo);el('esc10').lastChild.textContent=etiqueta10(hi);
+ el('banda10').style.background='linear-gradient(to right,'+[0,.5,1].map(tono10).join(',')+')';
+ el('clave10').textContent=ind10===3?'El verde indica valores por debajo de España, el crema marca la referencia nacional y el terracota indica valores superiores.':'Cuanto más oscuro es el color, mayor es el valor. El contorno marca tu selección.';
+ pista10(k);
+ const frase=v==null?'No hay precio de compra disponible.':k==='ES'?'Referencia nacional.':Math.abs(dif)<.00001?'Coincide con el valor nacional.':(precio?etiqueta10(Math.abs(dif)):uno10(Math.abs(dif))+' puntos porcentuales')+(dif>0?' por encima':' por debajo')+' de España.';
+ const labels=['Motivos económicos','Alquiler mediano','Compra media'];
+ el('ficha10').innerHTML='<h3>'+nombres10(k)+'</h3><strong id="valor10">'+etiqueta10(v)+'</strong><p>'+frase+'</p><small>España - '+etiqueta10(es)+'</small><dl>'+labels.map((l,i)=>'<div><dt>'+l+'</dt><dd>'+etiqueta10(valor10(k,i),i)+'</dd></div>').join('')+'</dl><small>'+num(d.PMG8.n)+' respuestas sobre convivencia y '+num(d.hogares)+' hogares para estimar el alquiler.'+(d.PMG8.n<150?' Hay menos de 150 respuestas sobre convivencia. Interpreta el porcentaje con cautela.':'')+(d.hogares<50?' La muestra de alquiler también es pequeña.':'')+'</small>';
+ el('paso10').textContent=d.compra?'Simular una compra en '+nombres10(k)+' ↓':'Elegir otro territorio en el simulador ↓';
+}
+modos10.forEach((b,j)=>b.onclick=()=>{ind10=j;pintar10()});
+vistas10.forEach((b,j)=>b.onclick=()=>{tabla10=!!j;pintar10()});
+pintar10();
+function iniciar10(){
+ if(tabla10||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const marco=el('lienzo10').getBoundingClientRect();
+ [...document.querySelectorAll('#casas9 select')].forEach(sel=>{
+ const casa=sel.closest('div').querySelector('svg').cloneNode(true);
+ el('anim10').append(casa);
+ const r=rutas10[sel.value].getBoundingClientRect(),c=casa.getBoundingClientRect();
+ const pin=document.createElement('i');pin.className='pin10';
+ pin.style.left=(r.left+r.width/2-marco.left)+'px';pin.style.top=(r.top+r.height/2-marco.top)+'px';
+ pin.style.background=sel===document.querySelector('#casas9 select')?'#a63d25':'#174a42';
+ el('anim10').append(pin);
+ casa.style.setProperty('--dx',(r.left+r.width/2-c.left-c.width/2)+'px');
+ casa.style.setProperty('--dy',(r.top+r.height/2-c.top-c.height/2)+'px');
+ });
+ mapa10.classList.add('viaje10');
+}
+if('IntersectionObserver' in window){
+ const observador10=new IntersectionObserver(items=>{if(items.some(e=>e.isIntersecting)){iniciar10();observador10.disconnect()}},{threshold:.35});
+ observador10.observe(el('lienzo10'));
+}

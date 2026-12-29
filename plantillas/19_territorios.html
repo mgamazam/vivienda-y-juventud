@@ -1,0 +1,169 @@
+<style>
+#contraste{color:#174a42}
+#contraste h2{margin:14px 0;line-height:1.04}
+#contraste p{margin:12px 0}
+#zona9{display:grid;grid-template-columns:40% 56%;gap:4%;margin-top:24px;align-items:start}
+#zona9>*{min-width:0}
+#contraste small{display:block;color:#405951;font:14px/1.5 Arial}
+#contraste button{font-size:14px;padding:9px 14px;margin:0}
+#contraste button[aria-pressed=false]{background:#e8e5d8;color:#174a42}
+#contraste button:focus-visible,#contraste select:focus-visible{outline:3px solid #99552d;outline-offset:3px}
+#casas9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#casas9 label{font:bold 14px Arial;display:block}
+#casas9 select{display:block;width:100%;margin:7px 0;background:#fffaf1;border:1px solid #b6b5a4;color:inherit;font:15px Arial;padding:9px 4px;border-radius:8px}
+#casas9 svg{max-width:180px;overflow:visible}
+#casas9 .precio9{font:bold clamp(16px,1.55vw,23px) Arial;display:block;text-align:center;padding:9px 2px;background:#fffaf1;border-bottom:3px solid currentColor}
+#casas9 small{text-align:center;margin:8px 0;font-weight:bold;color:inherit}
+#casas9>div:first-child,.a9{color:#a63d25}
+#pares9{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 15px}
+#contraste #pares9 button{font:13px Arial;color:#174a42;background:transparent;border:1px solid #89998e;padding:7px 10px}
+#contraste #pares9 button:hover{background:#e8e5d8}
+#panel9{background:#fffaf1;padding:clamp(16px,2.1vw,30px);border:1px solid #e6d9c6;border-radius:20px;box-shadow:0 6px 0 #e9dac54d}
+#panel9 h3{margin:0 0 8px;font-size:19px}
+#plot9{height:clamp(290px,26vw,390px);margin:26px 19px 32px 46px;position:relative;isolation:isolate;border-left:1px solid #66877d;border-bottom:1px solid #66877d;background:linear-gradient(to right,#efa87322 var(--rx),#c9573020 var(--rx)) top/100% var(--ry) no-repeat,linear-gradient(to right,#cddbae47 var(--rx),#74a69a33 var(--rx))}
+#plot9 .tick9{position:absolute;font:12px Arial;color:#405951;white-space:nowrap;pointer-events:none}
+#plot9 .y9{right:100%;padding-right:7px;transform:translateY(-50%)}
+#plot9 .x9{top:100%;padding-top:7px;transform:translateX(-50%)}
+#plot9 .red9{position:absolute;inset:0;background:linear-gradient(to bottom,#174a421f 1px,transparent 1px) top/100% 25%;pointer-events:none}
+#plot9 .vertical9,#plot9 .horizontal9{position:absolute;pointer-events:none}
+#plot9 .vertical9{height:100%;left:var(--rx);border-left:1.5px dashed #915136}
+#plot9 .horizontal9{width:100%;top:var(--ry);border-top:1.5px dashed #915136}
+#contraste #plot9 button{position:absolute;width:24px;height:24px;padding:0;transform:translate(-50%,-50%);border:none;background:none;box-shadow:none;outline-offset:0;border-radius:50%;display:grid;place-items:center}
+#plot9 button span{width:12px;height:12px;display:grid;place-items:center;background:#688c82;border:1px solid white;border-radius:50%;color:white;font:bold 12px Arial}
+#plot9 button.p9 span{width:21px;height:21px;background:#174a42}
+#plot9 button.p9.a9 span{background:#ae4427}
+#plot9 button.p9{z-index:2}
+#plot9 button.p9:before{content:'';position:absolute;width:10px;height:10px;background:#174a42;border:1px solid white;border-radius:50%}
+#plot9 button.p9.a9:before{background:#ae4427}
+#plot9 button.p9 span{position:absolute;top:-15px;left:2px}
+#plot9 button.p9.abajo9 span{top:18px}
+#plot9 button.p9.abajo9:after{top:17px}
+#plot9 button.p9:after{content:'';position:absolute;top:5px;height:3px;border-left:1px solid #24463f}
+#plot9 button:is(:hover,:focus-visible,.activo9){z-index:4;outline:2px solid #152f29}
+#pie9{text-align:center;font:bold 14px Arial}
+#dato9,#relato9{padding:12px 14px;background:#f6ead9;font:15px/1.45 Arial;border-left:3px solid #a7482a;margin:15px 0}
+#dato9{background:#e6ede1;border-color:#215b52}
+#contraste summary{cursor:pointer;font-size:15px}
+#contraste table{min-width:560px}
+#ir9{display:inline-block;margin-top:12px}
+@media(max-width:850px){#zona9{display:block}#panel9{margin-top:20px}#casas9 svg{max-width:150px}}
+@media(max-width:480px){#plot9{margin-left:37px;margin-right:13px}#plot9 .tick9{font-size:11px}#casas9 select{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+#contraste.visible9 #plot9 button{transition:left .65s,top .65s;animation:surge9 .5s both}
+#contraste.visible9 .precio9{animation:surge9 .6s .35s both}
+#contraste.visible9 #casas9 svg{animation:surge9 .7s both}
+@keyframes surge9{from{opacity:0;translate:0 10px}}
+}
+#pares9 button[aria-pressed="true"]{background:#174a42;color:#fff9ef;text-decoration:underline;text-underline-offset:3px}</style>
+<section class="extra" id="contraste"><span class="k">09 / Comparar territorios (18–34 años)</span>
+<h2>¿Dónde pesa más el precio?</h2>
+<p>Al mirar los precios en mi pueblo, me pregunté si me resultaría más fácil comprar en otra parte de España. Para comparar territorios, volvemos al grupo de 18 a 34 años.</p>
+<p>¿Coinciden los precios más altos con los lugares donde más jóvenes citan el coste como motivo para seguir viviendo con sus padres?</p>
+<div role="group" aria-label="Alquiler o compra"><button id="rent">Alquiler</button> <button id="buy">Compra</button></div>
+<div id="zona9"><div>
+<div id="casas9"></div>
+<div id="relato9" aria-live="polite"></div>
+<small>Prueba otras comparaciones</small><div id="pares9"></div>
+<small id="muestras9"></small>
+<details><summary>¿De dónde salen los precios?</summary>
+<p>El alquiler es la mediana mensual ponderada de contratos vigentes a precio de mercado en la ECV 2025 del INE. Cada hogar cuenta una sola vez. Las ofertas actuales pueden tener otros precios.</p>
+<p>Para la compra usamos el precio medio por metro cuadrado del <a href="@@REG@@" target="_blank" rel="noopener">Anuario 2025 del Colegio de Registradores</a>. La fuente no aporta cifras de compra para Ceuta ni Melilla.</p>
+<p>Los porcentajes se calculan con las respuestas válidas ponderadas de jóvenes de 18 a 34 años que viven con sus progenitores en la ECV 2025. Las casas son ilustrativas. Los precios describen el territorio y desconocemos cuánto pagaría cada joven. Para el alquiler comparamos el motivo de no poder pagarlo. Para la compra sumamos dos motivos distintos, la falta de entrada y no cumplir los requisitos hipotecarios.</p></details>
+</div><div id="panel9">
+<h3 id="titulo9"></h3><small id="exp9"></small>
+<div id="plot9" role="group" aria-labelledby="titulo9"><div class="red9"></div><div class="vertical9"></div><div class="horizontal9"></div></div>
+<div id="pie9"></div>
+<p id="nacional9"></p><small>Las líneas discontinuas marcan los valores de España. A la derecha, el precio es mayor. Por encima, más jóvenes señalan ese motivo.</small>
+<div id="dato9" aria-live="polite"></div>
+<small>Explora cada punto con el ratón, el teclado o un toque. Las letras A y B identifican los territorios del comparador.</small>
+</div></div>
+<details><summary>Consultar todos los territorios y sus muestras</summary><div id="lista"></div></details>
+<a id="ir9" href="#mapa">Explorar las diferencias en el mapa de España ↓</a></section>
+<!--LOGICA-->
+const root9=id('contraste'),plot9=id('plot9'),keys9=Object.keys(z).filter(k=>k!=='ES').sort((a,b)=>z[a].nombre.localeCompare(z[b].nombre,'es'));
+let compra9=false,par9=['ES61','ES51'],foco9='ES61';
+const nombre9=k=>z[k].nombre.replace('Comunidad de Madrid','Madrid').replace('Ciudad Autónoma de ','').replace('Comunidad Foral de ','').replace('Principado de ','');
+const euros9=v=>v.toLocaleString('de-DE',{maximumFractionDigits:2});
+const casa9=`<svg viewBox="0 0 180 140" aria-hidden="true">
+<circle cx="89" cy="72" r="63" fill="#f3dcba" style="stroke:none;cursor:default"/>
+<path fill="#447465" d="M25 121Q2 60 17 61Q33 78 28 103Q36 61 43 90L38 121"/>
+<path fill="#e9b784" d="M36 124V58L92 17L148 58V124Z"/>
+<path fill="currentColor" d="M27 58L92 9L157 58L152 65L92 22L32 65Z"/>
+<path fill="currentColor" d="M78 124V91A14 14 0 0 1 106 91V124Z"/>
+<path stroke="#fff3db" stroke-width="4" fill="#25544a" d="M46 76H67V101H46ZM117 76H138V101H117Z"/>
+<path stroke="#fff3db" stroke-width="2" d="M56 77V101M127 77V101"/>
+<path stroke="#a3452c" stroke-width="4" d="M43 103H70M114 103H141"/>
+<path stroke="#18483f" stroke-width="3" d="M10 125H170"/>
+<path fill="#c15b38" d="M144 109H165L162 124H147Z"/><path fill="#3c785d" d="M154 110Q130 81 153 94Q165 70 164 93L159 110Z"/>
+</svg>`;
+const selects9=['A','B'].map((l,i)=>{
+ const box=document.createElement('div');
+ box.innerHTML='<label>Territorio '+l+'<select></select></label>'+casa9+'<strong class="precio9"></strong><small></small>';
+ id('casas9').append(box);
+ const sel=box.querySelector('select');
+ for(const k of keys9)sel.add(new Option(nombre9(k),k));
+ sel.onchange=()=>{if(sel.value===par9[1-i])par9[1-i]=par9[i];par9[i]=sel.value;foco9=sel.value;pintar9()};
+ return sel;
+});
+for(const pair of [['ES61','ES51'],['ES43','ES53'],['ES61','ES30']]){
+ const b=document.createElement('button');b.dataset.par=pair.join(',');b.textContent=pair.map(nombre9).join(' y ');
+ b.onclick=()=>{par9=pair.slice();foco9=par9[0];pintar9()};id('pares9').append(b);
+}
+const puntos9={};
+function ver9(k){
+ foco9=k;
+ for(const key of keys9)puntos9[key].classList.toggle('activo9',key===k);
+ id('dato9').textContent=puntos9[k].getAttribute('aria-label');
+}
+for(const k of keys9){
+ const b=puntos9[k]=document.createElement('button');b.innerHTML='<span></span>';
+ b.onfocus=b.onclick=b.onpointerenter=()=>ver9(k);plot9.append(b);
+}
+function pintar9(){
+ id('pares9').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.par===par9.join(','))));
+ const x=compra9?'compra':'alquiler',y='barrera_'+x,unit=compra9?' €/m²':' €/mes',max=compra9?4500:900,alto=compra9?12:36,min=compra9?0:300,bajo=compra9?0:12;
+ const X=v=>100*(v-min)/(max-min),Y=v=>100*(alto-v)/(alto-bajo);
+ const precio=d=>d[x]==null?'Sin dato':euros9(d[x])+unit;
+ const pct=d=>fmt(d[y])+' %';
+ id('rent').setAttribute('aria-pressed',String(!compra9));id('buy').setAttribute('aria-pressed',String(compra9));
+ id('titulo9').textContent=compra9?'¿Quién no puede afrontar la entrada u obtener una hipoteca?':'¿Quién no puede permitirse alquilar?';
+ id('exp9').textContent='↑ Porcentaje de jóvenes de 18 a 34 años que señalan este motivo como principal razón para vivir con sus progenitores.';
+ id('pie9').textContent=compra9?'Precio medio de compra (€/m²) →':'Alquiler mediano (€/mes) →';
+ id('nacional9').textContent='España - '+precio(z.ES)+' - '+pct(z.ES);
+ plot9.style.setProperty('--rx',X(z.ES[x])+'%');plot9.style.setProperty('--ry',Y(z.ES[y])+'%');
+ plot9.querySelectorAll('.tick9').forEach(t=>t.remove());
+ for(const vertical of [false,true])for(let i=0;i<=(vertical?4:3);i++){
+ const t=document.createElement('span');t.className='tick9 '+(vertical?'y9':'x9');
+ t.style[vertical?'top':'left']=(vertical?100-i*25:i*100/3)+'%';
+ t.textContent=vertical?bajo+i*(alto-bajo)/4+' %':euros9(min+i*(max-min)/3);plot9.append(t);
+ }
+ keys9.forEach(k=>{
+ const d=z[k],b=puntos9[k],i=par9.indexOf(k);
+ b.style.display=d[x]==null?'none':'grid';
+ b.style.left=X(d[x])+'%';b.style.top=Y(d[y])+'%';
+ b.className=i===0?'p9 a9':i===1?'p9':'';
+ b.firstChild.textContent=['A','B'][i]||'';
+ if(i>=0&&d[x]!=null){
+ const otro=z[par9[1-i]],cerca=otro[x]!=null&&Math.abs(X(d[x])-X(otro[x]))<10&&Math.abs(Y(d[y])-Y(otro[y]))<15;
+ const debajo=cerca?(d[y]<otro[y]||(d[y]===otro[y]&&i===1)):Y(d[y])<12;
+ b.classList.toggle('abajo9',debajo);
+ }
+ b.setAttribute('aria-label',nombre9(k)+' - '+precio(d)+' - '+pct(d)+' - '+euros9(d.PMG8.n)+' respuestas'+(compra9?'':' - '+d.hogares+' hogares para el alquiler'));
+ });
+ selects9.forEach((sel,i)=>{
+ sel.value=par9[i];const d=z[par9[i]],box=sel.closest('div');
+ box.querySelector('strong').textContent=precio(d);box.querySelector('small').textContent='El '+pct(d)+(compra9?' cita la entrada o la hipoteca':' cita el coste del alquiler');
+ });
+ const [a,b]=par9.map(k=>z[k]),[na,nb]=par9.map(nombre9);
+ const dif=a[x]-b[x],dist=a[y]-b[y];
+ const frase=a[x]==null||b[x]==null?'Falta el precio de compra de '+par9.filter(k=>z[k][x]==null).map(nombre9).join(' y ')+'. Solo se representan territorios con ambos datos.':
+ dif===0?na+' y '+nb+' tienen el mismo precio.':'En '+na+', '+(compra9?'el precio medio de compra':'el alquiler mediano')+' es '+euros9(Math.abs(dif))+unit+(dif>0?' mayor':' menor')+' que en '+nb+'.';
+ id('relato9').textContent=frase+(dif*dist<0&&a[x]!=null&&b[x]!=null?' Sin embargo, el':' El')+' porcentaje que señala esta dificultad es '+fmt(Math.abs(dist))+' puntos porcentuales '+(dist>0?'mayor':'menor')+' en '+na+'.';
+ id('muestras9').textContent=(compra9?'Ceuta y Melilla no disponen de precio de compra.':'Los alquileres de Ceuta y Melilla se estiman con 33 y 41 hogares. Interprétalos con cautela.')+' Estas comparaciones no permiten atribuir las diferencias al precio.';
+ id('lista').innerHTML='<table><thead><tr><th>Territorio</th><th>Precio</th><th>Motivo</th><th>Respuestas</th>'+(compra9?'':'<th>Hogares</th>')+'</tr></thead><tbody>'+keys9.map(k=>{const d=z[k];return '<tr><td>'+nombre9(k)+'</td><td>'+precio(d)+'</td><td>'+pct(d)+'</td><td>'+d.PMG8.n+'</td>'+(compra9?'':'<td>'+d.hogares+'</td>')+'</tr>'}).join('')+'</tbody></table>';
+ ver9(foco9);
+}
+id('rent').onclick=()=>{compra9=false;pintar9()};
+id('buy').onclick=()=>{compra9=true;pintar9()};
+pintar9();
+

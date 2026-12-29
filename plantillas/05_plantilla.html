@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vivienda en España - 2025</title>
+<style>body{margin:4vw auto;padding:0 4vw;max-width:1080px;background:#faf8f2;color:#123e40;font:17px/1.5 system-ui}h1,h2,p{margin:.5em 0}h1{font: bold clamp(32px,5vw,54px) Georgia}main{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}article{background:white;border-radius:20px;padding:22px}select,input{font:inherit;color:inherit;max-width:100%;padding:6px;border:1px solid #728787;border-radius:6px}svg{width:100%}path{stroke:white;stroke-width:1;cursor:pointer}path:hover,path.activo{stroke:#ae420d;stroke-width:3}strong{font-size:1.5em}small,footer{font-size:14px}a{color:inherit}label{display:block;margin:10px 0}input{width:75px}footer{margin-top:22px} @media(max-width:750px){main{grid-template-columns:1fr}}</style>
+<header>ESPAÑA - ECV 2025 &nbsp; / &nbsp; 18–34 AÑOS<h1>¿Cuánto cuesta vivir por tu cuenta?</h1>
+<p>Entre quienes viven con sus progenitores, ¿qué porcentaje señala el alquiler, la entrada o la hipoteca como principal motivo para quedarse?</p></header>
+<main><section><svg viewBox="0 0 640 460" role="img" aria-label="Mapa de motivos económicos. Selecciona también desde la lista."></svg>
+<div><span style="display:inline-block;width:140px;height:12px;background:linear-gradient(to right,#dcefe9,#065658)"></span> Del 20 % al 45 % - Más oscuro, mayor porcentaje</div>
+<small>Canarias aparece desplazada. Ceuta y Melilla se pueden elegir en la lista. © EuroGeographics for the administrative boundaries</small></section>
+<article><label>Territorio <select id="zona"></select></label><div id="detalle" aria-live="polite"></div>
+<h2>Simula una compra</h2><label>Superficie <input id="metros" type="number" min="1" max="500" value="80"> m²</label>
+<label>Entrada <input id="entrada" type="number" min="0" max="100" value="20"> %</label>
+<label>Ahorro mensual <input id="ahorro" type="number" min="0" step="0.01" value="300"> €</label>
+<div id="resultado" aria-live="polite"></div>
+<small>Partimos de cero ahorros, con precios y ahorro mensual constantes, sin intereses, impuestos ni gastos. Contamos meses completos hasta reunir la entrada. El alquiler mediano corresponde a viviendas de distintos tamaños y no cambia con la superficie.</small></article></main>
+<footer><strong>Fuentes</strong><br><a href="https://www.ine.es/dyngs/Prensa/m3ECV2025.htm">INE, ECV 2025</a> (PMG8 y PB040 para jóvenes, HH060 y DB090 para hogares en alquiler de mercado). <br>Compra - <a href="https://www.registradores.org/documents/33383/148210/ERI%2BAnuario%2B2025.pdf/f15ee835-3246-6132-11d0-6495dfeee415?t=1774598855046#page=25">Registradores, Anuario 2025</a>. <br>Cartografía - <a href="https://ec.europa.eu/eurostat/en/web/gisco/geodata/statistical-units">Eurostat GISCO NUTS 2024</a>. © EuroGeographics for the administrative boundaries</footer>
+<script>
+const datos=__DATOS__, mapa=__MAPA__, el=id=>document.getElementById(id), svg=document.querySelector('svg'), zona=el('zona');
+const num=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2,useGrouping:'always'});
+for(const [k,d] of Object.entries(datos).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es')))zona.add(new Option(d.nombre,k));
+zona.value='ES61';
+for(const f of mapa.features){
+ const k=f.id,p=document.createElementNS(svg.namespaceURI,'path'),t=(datos[k].PMG8.porcentaje-20)/25;
+ const point=([x,y])=>k==='ES70'?[5+(x+18.3)*21,455-(y-27.5)*27]:[12+(x+9.5)*44,8+(44-y)*56];
+ p.setAttribute('d',f.geometry.coordinates.flat().map(r=>'M'+r.map(point).join('L')+'Z').join(''));
+ p.setAttribute('fill-rule','evenodd');p.style.fill='rgb('+[220-214*t,239-153*t,233-145*t].join(',')+')';
+ p.dataset.k=k;p.onclick=()=>{zona.value=k;actualiza()};const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=datos[k].nombre+' - '+num(datos[k].PMG8.porcentaje)+' %';p.append(title);svg.append(p)
+}
+function simular(precio,m,e){if(!precio||!Number.isInteger(m)||m<1||m>500||!Number.isInteger(e)||e<0||e>100)return null;return [precio*m,precio*m*e/100]}
+function plazo(entrada,ahorro){
+ if(entrada===0)return 'No necesitas ahorrar para esta entrada.';
+ if(!Number.isFinite(ahorro)||ahorro<0||!Number.isSafeInteger(Math.round(ahorro*100))||Math.abs(ahorro-Math.round(ahorro*100)/100)>1e-8)return 'Indica el ahorro mensual en euros con hasta dos decimales.';
+ if(!ahorro)return 'Con 0 € al mes no alcanzarías la entrada.';
+ const meses=Math.ceil(Math.round(entrada*100)/Math.round(ahorro*100)),a=Math.floor(meses/12),m=meses%12;
+ return [a?num(a)+(a===1?' año':' años'):'',m?m+(m===1?' mes':' meses'):''].filter(Boolean).join(' y ');
+}
+function actualiza(){
+ const d=datos[zona.value],s=simular(d.compra,el('metros').valueAsNumber,el('entrada').valueAsNumber);
+ for(const p of svg.children)p.classList.toggle('activo',p.dataset.k===zona.value);
+ el('detalle').innerHTML='<strong>'+num(d.PMG8.porcentaje)+' %</strong> por motivos económicos<br><small>'+num(d.PMG8.n)+' respuestas - España '+num(datos.ES.PMG8.porcentaje)+' %</small><p>Alquiler mediano <b>'+num(d.alquiler)+' €/mes</b><br><small>'+d.hogares+' hogares - contratos vigentes</small></p>'+(d.compra?'Compra media <b>'+num(d.compra)+' €/m²</b>':'Compra sin dato disponible');
+ el('resultado').innerHTML=s?'<strong>'+num(s[0])+' €</strong><p>Entrada estimada <b>'+num(s[1])+' €</b></p>':d.compra?'Introduce valores enteros de 1 a 500 m² y de 0 a 100 %.':'Sin precio de compra para simular.';
+ if(s)el('resultado').innerHTML+='<div style="background:#e2f2eb;padding:14px;border-radius:12px;margin:12px 0">Tiempo para reunir la entrada<br><strong>'+plazo(s[1],el('ahorro').valueAsNumber)+'</strong></div>';
+}
+document.addEventListener('input',actualiza);actualiza();
+</script></html>
+

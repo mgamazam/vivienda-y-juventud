@@ -1,0 +1,86 @@
+<style>
+#rentas .vineta{display:none}
+#mesaR{display:block;width:min(100%,360px);margin:14px auto 0}
+#rentas h3{margin:0 0 12px;font-size:21px;line-height:1.2}
+#rbtn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#matriz{display:grid;grid-template-columns:25% 1fr 1fr;align-items:center;text-align:center;font:bold clamp(12px,1.1vw,15px) Arial;row-gap:0;margin:20px 0 12px}
+#matriz>span:nth-child(2){padding-left:9%}#matriz>span:nth-child(3){padding-right:9%}
+#matriz .piso{display:grid;grid-template-columns:1fr 1fr;grid-column:2/4;background:#f3d9b8;padding:9px 10%;gap:16%;border-bottom:3px solid #d49768}
+#matriz .techoR{grid-column:2/4;background:#b05232;height:8px;margin:12px -5px 0;box-shadow:0 -4px #e89d69;position:relative}
+.techoR:before{content:'';position:absolute;right:4%;bottom:100%;width:9%;height:13px;background:#b05232}
+#matriz .piso:last-child{border-bottom:7px solid #aa502e}
+#rentas #matriz button{font:bold clamp(15px,1.5vw,22px) Arial;letter-spacing:-.03em;padding:12px 0 4px;min-height:72px;background:var(--tono);color:var(--tinta);border:3px solid #fff4dc;border-radius:60px 60px 0 0;box-shadow:0 4px #a65232;position:relative}
+#rentas #matriz button:is(:hover,:focus-visible,[aria-pressed=true]){outline:3px solid #84391f;outline-offset:1px}
+#rentas #matriz button[aria-pressed=true]:after{content:'◆';position:absolute;top:3px;left:0;right:0;font-size:11px}
+#escalaR{display:flex;align-items:center;gap:8px;font-size:13px;justify-content:end;margin-bottom:10px}
+#escalaR i{width:46%;height:10px;background:linear-gradient(to right,#dbeddb,#145049)}
+#datoR{border-left:3px solid #ac4728;padding:9px 12px;background:#f6ead9;font-size:15px;line-height:1.45;min-height:3em}
+#rentas details p{font-size:15px}
+@media(max-width:520px){#matriz .piso{padding:9px 6%;gap:10%}#rentas #matriz button{min-height:62px}#mesaR{width:260px}}
+@media(prefers-reduced-motion:no-preference){
+.entra #mesaR .euroR{animation:monedaR .85s ease-in both}
+.entra #mesaR .vaporR{animation:vaporR 2s ease-out 2}
+#rentas.entra #matriz button{animation:abrirR .6s var(--delay) both;transition:background-color .45s}
+@keyframes monedaR{0%{opacity:0;transform:translateY(-42px)}25%,82%{opacity:1}100%{opacity:0;transform:translateY(17px)}}
+@keyframes vaporR{from{transform:translateY(6px);opacity:0}50%{opacity:1}to{transform:translateY(-9px);opacity:0}}
+@keyframes abrirR{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+<section class="cap" id="rentas"><div><span class="k">05 / Recursos familiares</span>
+<h2>¿Qué cambia con la renta del hogar?</h2>
+<p>Esperaba que las dificultades económicas fueran más frecuentes en los hogares con menos renta. ¿Se cumple en todas las edades?</p>
+<p id="rlectura" aria-live="polite"></p>
+<small>La renta equivalente tiene en cuenta cuántas personas viven en el hogar y sus edades. El dinero que entra en casa puede ser muy distinto del que tienes para independizarte.</small>
+<svg id="mesaR" viewBox="0 0 360 184" aria-hidden="true">
+<circle cx="185" cy="94" r="85" fill="#f3dbb7"/>
+<path d="M12 132H348L318 162H42Z" fill="#e6a06b"/><path d="M42 162H318V170H42Z" fill="#a6482c"/>
+<g transform="translate(52 95) rotate(-13)"><rect width="63" height="57" fill="#f5cca0"/><rect x="6" y="-7" width="57" height="58" fill="#fffaf0"/><path stroke="#b64d2c" stroke-width="4" d="M14 5H43"/><path stroke="#487267" stroke-width="2" d="M14 15H54M14 22H54M14 29H37M42 42H55"/></g>
+<g transform="translate(125 104) rotate(12)"><rect width="40" height="50" rx="4" fill="#154940"/><path stroke="#cce4cc" stroke-width="9" d="M6 10H34"/><path stroke="#fff4dd" stroke-dasharray="6 5" stroke-width="5" d="M6 23H34M6 32H34M6 41H34"/></g>
+<g fill="none" stroke="#154940" stroke-width="6"><path d="M311 108C340 96 334 132 309 127"/><path class="vaporR" stroke-width="2" d="M286 89Q278 82 287 72T285 56M298 89Q290 80 298 72"/></g>
+<path fill="#154940" d="M269 103H314V122Q314 143 292 143T269 122Z"/><ellipse cx="291" cy="103" rx="22" ry="5" fill="#fff4dc"/><ellipse cx="291" cy="104" rx="17" ry="3" fill="#773b25"/>
+<g fill="#e4855c"><path d="M188 124V145H201L205 126M230 125V145H243L245 117"/><path d="M179 100C155 106 167 78 173 90Q176 98 157 93" fill="none" stroke="#b64c29" stroke-width="4"/>
+<ellipse cx="216" cy="102" rx="45" ry="33"/><path d="M233 81L247 60L252 89Z"/><rect x="250" y="95" width="15" height="18" rx="4" fill="#bd502f"/></g>
+<circle cx="242" cy="93" r="3" fill="#154940"/><path stroke="#79321f" stroke-width="4" d="M200 74H225"/>
+<g fill="#ffd46a" stroke="#ae5423" stroke-width="2"><circle class="euroR" cx="212" cy="54" r="10"/><circle class="euroR" style="animation-delay:.65s" cx="212" cy="54" r="10"/></g>
+</svg></div>
+<div class="chart"><h3>¿Quién señala el alquiler, la entrada o la hipoteca como principal motivo para seguir en casa?</h3>
+<div id="rbtn"><button>Todos los jóvenes</button><button>Solo quienes trabajan</button></div>
+<small>Jóvenes de 18 a 34 años que viven con sus progenitores. Cuanto más oscuro es el verde, mayor es el porcentaje.</small>
+<div id="matriz"><span>Renta</span><span>18–25 años</span><span>26–34 años</span><div class="techoR"></div></div>
+<div id="escalaR">20 % <i></i> 50 %</div>
+<div id="datoR" aria-live="polite"></div>
+<details><summary>¿Cómo calculamos la renta del hogar?</summary><p>Para comparar hogares de distinto tamaño, dividimos su renta disponible de 2024 entre sus unidades de consumo. Por ejemplo, dos adultos que comparten vivienda también comparten gastos.</p><p>Ordenamos a los jóvenes por esa renta equivalente anual y formamos tres grupos de igual peso poblacional. Los límites aproximados son 16.020 € y 25.191 €. Se mantienen al filtrar por empleo.</p></details>
+</div></section>
+<!--LOGICA-->
+const ventanas=[],tramos=['Inferior','Intermedio','Superior'];
+let seleccionR=-1;
+function detalleR(j){
+ seleccionR=j;
+ ventanas.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+ et('datoR').textContent=j<0?'Elige una ventana para conocer el número de respuestas de ese grupo.':ventanas[j].getAttribute('aria-label');
+}
+tramos.forEach((renta,r)=>{
+ const piso=document.createElement('div');piso.className='piso';
+ const nombre=document.createElement('span');nombre.textContent=['Inferior','Intermedia','Superior'][r];
+ et('matriz').append(nombre,piso);
+ edades.forEach(edad=>{
+ const b=document.createElement('button'),j=ventanas.length;
+ b.style.setProperty('--delay',j*.085+'s');
+ b.onclick=b.onfocus=b.onpointerenter=()=>detalleR(j);
+ piso.append(b);ventanas.push(b);
+ });
+});
+botones('rbtn',i=>{
+ const base=i?{empleo:'Trabaja'}:{};
+ const valores=ventanas.map((b,j)=>{
+ const renta=tramos[Math.floor(j/2)],edad=edades[j%2],t=f({...base,edad,renta}),v=t.principal.porcentaje;
+ const z=Math.max(0,Math.min(1,(v-20)/30));
+ b.style.setProperty('--tono','rgb('+[219,237,219].map((c,k)=>Math.round(c+([20,80,73][k]-c)*z)).join(',')+')');
+ b.style.setProperty('--tinta',z>.64?'white':'#001a15');
+ b.textContent=pc(v);
+ b.setAttribute('aria-label',edad.replace('-',' a ')+' años, tramo '+renta.toLowerCase()+' - '+pc(v)+' ponderado sobre '+t.n.toLocaleString('de-DE')+' respuestas válidas.');
+ return pc(v).replace(' ','\u00a0');
+ });
+ detalleR(seleccionR);
+ et('rlectura').textContent=i?'Entre quienes trabajan y tienen de 26 a 34 años, casi la mitad del tramo intermedio cita estas dificultades ('+valores[3]+'). En el inferior lo hace el '+valores[1]+' y en el superior, el '+valores[5]+'.':'La hipótesis se cumple solo en parte. De los 18 a los 25 años, el porcentaje baja del '+valores[0]+' al '+valores[4]+' al comparar el tramo inferior con el superior. Entre los 26 y los 34, la cifra más alta se da en el tramo intermedio ('+valores[3]+').';
+});

@@ -1,0 +1,44 @@
+<style>
+.cap .chart,#panel8,#panel9,#panel10,#simula article{border-color:#e8dccb;box-shadow:0 3px 0 #b9855010;border-radius:16px}
+:is(#motivos,#comparar,#genero) .chart{background:transparent;box-shadow:none;border:0;border-radius:0;padding:0}
+:is(#motivos,#comparar,#genero) .chart>div:first-child{padding-bottom:12px;border-bottom:1px solid #c9bba6;margin-bottom:12px}
+#motivos .track{background:#e8dfd1}
+#motivos #barras .row{margin:21px 0}
+#comparar .chart>.doble b{margin-bottom:0}
+#comparar .chart small{display:block}
+#dobles .pares{border-color:#d6cab7}
+#genero .gclave{margin:14px 0}
+#genero .gfila{border-color:#d6cab7}
+#genero #gresumen{background:#f4e4cf}
+#capitulo4 .filaE em{color:inherit}
+#capitulo4 .filaE strong{font-size:16px}
+#capitulo4 #vuelta path[d^="M310"]{fill:#8ba991}
+#capitulo4{background:#174a42;box-shadow:0 0 0 100vmax #174a42;clip-path:inset(0 -100vmax);border:0}
+#capitulo4>div:first-child{color:#fcf4e6}
+#capitulo4 .k,#capitulo4 .big{color:#f2ac79}
+#capitulo4>div:first-child small{color:#f3dcc3}
+#capitulo4 .chart{box-shadow:none;border-color:transparent;color:#174a42}
+#capitulo4 #vuelta{width:min(100%,395px);margin:26px auto 0}
+#rentas{border-top:none}
+.final11{padding-block:clamp(48px,7vw,100px)}
+.final11 .k{display:block;margin-bottom:18px}
+.final11 h2{color:#a63d25;margin:24px 0;text-wrap:balance;line-height:1.13}
+.final11 p{margin:14px 0}
+.final11 a{display:inline-flex;align-items:center;gap:10px;font-weight:bold;font-size:15px;text-underline-offset:5px}
+.final11 a svg{width:24px;margin:0}
+#habitacion11 .sol25{transform:translateY(111px)}
+#habitacion11 .cielo25{opacity:1}
+#habitacion11 .luz25{opacity:1}
+@media(min-width:781px){#comparar .chart{padding-top:7px}}
+@media(max-width:780px){#capitulo4 .chart{margin-top:24px}#habitacion11{margin-bottom:24px}.final11 h2{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){
+#vuelta.enVista23 .noche25{animation:ventana25 .65s .55s both}
+#habitacion11.enVista23 .sol25{animation:sol25 2.35s ease-in-out both}
+#habitacion11.enVista23 .cielo25{animation:ventana25 2.5s ease both}
+#habitacion11.enVista23 .luz25{animation:ventana25 .55s var(--t) both}
+#habitacion11.enVista23 .oro25{animation:ventana25 .64s 2.1s both}
+.final11 h2.enVista23{animation:llegar .6s ease-out both}
+@keyframes sol25{from{transform:translateY(0)}to{transform:translateY(111px)}}
+@keyframes ventana25{from{opacity:0}to{opacity:1}}
+}
+</style>

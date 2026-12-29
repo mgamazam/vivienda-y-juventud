@@ -1,0 +1,140 @@
+<style>
+html{scroll-padding-top:64px}
+#progreso{height:3px;z-index:102}
+#barra24{position:fixed;inset:0 0 auto;z-index:101;background:rgba(252,244,230,.97);border-bottom:1px solid #d9cdb9;color:#163f3a;backdrop-filter:blur(8px)}
+#barra24[hidden]{display:none}
+#franja24{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:auto;width:min(90%,1230px);height:56px;font: bold 15px Arial}
+#franja24 a,#panel24 a{text-decoration:none}
+#inicio24,#abrir24,#panel24 h3{display:flex;align-items:center;gap:10px}
+#inicio24{justify-self:start;letter-spacing:-.4px;font-size:17px}
+#inicio24 svg{width:26px;height:26px}
+#actual24{display:flex;align-items:center;gap:14px;min-width:0}
+#contador24{color:#a44028;white-space:nowrap;letter-spacing:.04em;font: bold 14px Arial;font-variant-numeric:tabular-nums}
+#nombre24{border-left:1px solid #caba9e;padding-left:14px}
+#abrir24,#cerrar24{margin:0;padding:0 13px;height:40px;font:bold 15px Arial}
+#abrir24{justify-self:end}
+#abrir24 svg{width:19px;height:18px}
+#panel24{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(425px,100%);height:100dvh;max-height:100%;max-width:100%;border:0;background:#fcf4e6;color:#163f3a;overscroll-behavior:contain;font:16px/1.35 Arial}
+#panel24::backdrop{background:#102e2a66}
+html:has(#panel24[open]){overflow:hidden}
+#cab24{position:sticky;top:0;background:#fcf4e6;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:18px 24px 12px;border-bottom:1px solid #dfcfb9}
+#cab24 h2{margin:0;font:900 24px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:-.05em}
+#cerrar24{width:40px;padding:0;font-size:26px;background:#efe1ca;color:#174a42}
+#lista24{padding:10px 24px 26px}
+#panel24 a{display:flex;gap:15px;align-items:center;min-height:42px;padding:8px 12px;border-radius:7px;line-height:1.25}
+#panel24 a:hover,#panel24 a:focus-visible,#cerrar24:hover{background:#efe1ca}
+#panel24 a[aria-current]{background:#f4dfca;font-weight:bold;color:#8f341d}
+#panel24 a[aria-current]:after{content:'';margin-left:auto;background:#a64026;width:9px;height:9px;border-radius:6px 6px 0 0}
+#panel24 a span{font:bold 13px Arial;color:#8f4129}
+#panel24 h3{margin:14px 0 4px;padding-top:12px;border-top:1px solid #dfcfb9;text-transform:uppercase;letter-spacing:.105em;font:bold 12px Arial}
+#panel24 h3 svg{width:30px;height:30px}
+#ventanas24{display:flex;gap:7px;margin:12px 0 8px;align-items:end}
+#ventanas24 i{height:25px;flex:1;background:#e6d7be;border-radius:20px 20px 0 0;border-bottom:3px solid #c8b699}
+#ventanas24 .pasada24{background:#236359;border-color:#153f39}
+#ventanas24 .activa24{background:#ba4e2c;border-color:#85361e;height:30px}
+#lectura24{font-size:14px;color:#425c54}
+#panel24 .volver24{font-weight:bold;font-size:14px;margin-top:8px}
+#panel24 #metodo24{margin-top:12px;border-top:1px solid #dfcfb9;border-radius:0;font-weight:bold}
+@media(min-width:781px){.cap>div:first-child,#panel10{top:72px}}
+@media(max-width:780px){
+ #franja24{grid-template-columns:36px 1fr 40px;gap:7px;font-size:14px;height:52px;width:94%}
+ #inicio24 span,#abrir24 span{display:none}
+ #inicio24{width:36px;height:40px;justify-content:center}
+ #abrir24{width:40px;justify-content:center;padding:0}
+ #contador24{font-size:13px}
+ #actual24{gap:9px;justify-content:center}
+ #nombre24{padding-left:9px}
+ #panel24 a{min-height:44px}
+ #cab24{padding:12px 16px}
+ #lista24{padding:8px 16px 24px}
+}
+@media(max-height:960px){
+ #cab24{padding-block:10px}
+ #lista24{padding-block:4px 10px}
+ #panel24 h3{margin:4px 0;padding-top:5px}
+ #panel24 a{min-height:38px;padding-block:6px}
+ #panel24 .volver24,#panel24 #metodo24{margin-top:3px}
+ #ventanas24{margin:6px 0 4px}
+}
+@media(max-width:780px) and (min-height:800px){#panel24 a{min-height:42px}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ #barra24:not([hidden]){animation:entra24 .22s ease-out}
+ #panel24[open]{animation:abre24 .24s ease-out}
+ #panel24[open]::backdrop,#actual24.cambio24{animation:aparece24 .22s ease-out}
+ @keyframes entra24{from{transform:translateY(-100%)}}
+ @keyframes abre24{from{transform:translateX(100%)}}
+ @keyframes aparece24{from{opacity:.45}}
+}
+</style>
+<div id="barra24" hidden role="navigation" aria-label="Navegación por capítulos"><div id="franja24">
+<a id="inicio24" href="#inicio" aria-label="Volver a la portada"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#e1a273" d="M4 13L15 4L26 13V27H4Z"/><path fill="none" stroke="#a83f27" stroke-width="3" d="M1 14L15 3L29 14"/><path fill="#174a42" d="M11 27V20a4 4 0 0 1 8 0V27Z"/></svg><span>Vivienda y juventud</span></a>
+<div id="actual24"><span id="contador24"></span><span id="nombre24"></span></div>
+<button id="abrir24" aria-haspopup="dialog" aria-controls="panel24" aria-expanded="false" aria-label="Abrir índice"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M1 3H19M1 9H19M1 15H19" stroke="currentColor" stroke-width="2"/></svg><span>Índice</span></button>
+</div></div>
+<dialog id="panel24" aria-labelledby="tit24">
+<div id="cab24"><h2 id="tit24">Explora la historia</h2><button id="cerrar24" aria-label="Cerrar índice" autofocus>×</button></div>
+<div id="lista24"><div id="ventanas24" aria-hidden="true"></div><div id="lectura24"></div>
+<a class="volver24" href="#inicio">← Volver a la portada</a>
+<div id="enlaces24"></div>
+<a id="metodo24" href="#metodologia">Metodología y fuentes</a></div>
+</dialog>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const ids=['convivir','motivos','comparar','capitulo4','rentas','genero','capitulo7','despues','contraste','mapa','simula'];
+ const titulos=['El hogar familiar','Los motivos','Diferencias por edad','Tener trabajo','Renta del hogar','Mujeres y hombres','Buscar vivienda','Después de los 34','Precios de la vivienda','Mapa de España','Tu simulación'];
+ const bloques={0:['Seguir en casa','<path fill="#17544b" d="M4 26V13a11 11 0 1 1 22 0v13Z"/><path d="M15 3V26M4 13H26" stroke="#ffe0ad" stroke-width="2"/><path stroke="#b1482c" stroke-width="3" d="M1 27H29"/>'],6:['Dar el paso','<circle cx="10" cy="10" r="7" stroke="#b54929" stroke-width="4" fill="none"/><path d="M15 15L27 27M20 20L24 16M24 24L28 20" fill="none" stroke="#17544b" stroke-width="3"/>'],8:['¿Dónde vivir?','<path fill="#ae4429" d="M15 29Q3 16 4 11a11 11 0 0 1 22 0Q27 16 15 29"/><path fill="#fff1d2" d="M8 11L15 5L22 11V17H8Z"/><path fill="#174a42" d="M13 17V12H17V17Z"/>']};
+ const secciones=ids.map(by),barra=by('barra24'),panel=by('panel24'),abrir=by('abrir24'),metodo=by('metodologia');
+ const numero=i=>String(i+1).padStart(2,'0');
+ const links=ids.map((id,i)=>{
+  if(bloques[i])by('enlaces24').insertAdjacentHTML('beforeend','<h3><svg viewBox="0 0 30 30" aria-hidden="true">'+bloques[i][1]+'</svg>'+bloques[i][0]+'</h3>');
+  const a=document.createElement('a');a.href='#'+id;a.innerHTML='<span>'+numero(i)+'</span>'+titulos[i];by('enlaces24').append(a);
+  by('ventanas24').append(document.createElement('i'));return a;
+ });
+ by('inicio').after(barra);
+ let previo=-2,pendiente=false;
+ function actualizar(){
+  pendiente=false;
+  const limite=Math.min(180,innerHeight*.24);
+  if(panel.open)return;barra.hidden=secciones[0].getBoundingClientRect().top>100;
+  if(barra.hidden||panel.open)return;
+  let i=0;
+  secciones.forEach((s,j)=>{if(s.getBoundingClientRect().top<=limite)i=j});
+  if(metodo.getBoundingClientRect().top<=limite||innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=11;
+  const cierre=i===10&&document.querySelector('.final11').getBoundingClientRect().top<=limite;
+  if((cierre?'cierre':i)===previo)return;
+  previo=cierre?'cierre':i;
+  by('contador24').textContent=i===11?'Fin':numero(i)+' / 11';
+  by('nombre24').textContent=cierre?'De vuelta a mi ventana':titulos[i]||'Metodología y fuentes';
+  by('lectura24').textContent=i===11?'Final del recorrido':'Capítulo '+(i+1)+' de 11';
+  [...by('ventanas24').children].forEach((w,j)=>w.className=j===i?'activa24':j<i?'pasada24':'');
+  [...links,by('metodo24')].forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  by('actual24').classList.remove('cambio24');requestAnimationFrame(()=>by('actual24').classList.add('cambio24'));
+ }
+ function revisar(){if(!pendiente){pendiente=true;requestAnimationFrame(actualizar)}}
+ addEventListener('scroll',revisar,{passive:true});addEventListener('resize',revisar);addEventListener('pageshow',revisar);
+ new ResizeObserver(revisar).observe(document.body);
+ abrir.onclick=()=>{
+  actualizar();if(document.activeElement.id!=="indice29")abrir.focus({preventScroll:true});abrir.setAttribute('aria-expanded','true');panel.showModal();panel.scrollTop=0;
+  const actual=panel.querySelector('[aria-current]');
+  if(actual&&actual.getBoundingClientRect().bottom>panel.clientHeight-10)panel.scrollTop=actual.offsetTop-panel.clientHeight*.55;
+ };
+ by('cerrar24').onclick=()=>panel.close();
+ panel.oncancel=()=>{const origen=barra.hidden?by("indice29"):abrir;requestAnimationFrame(()=>origen.focus({preventScroll:true}))};panel.onclose=()=>{abrir.setAttribute('aria-expanded','false');revisar()};
+ panel.addEventListener('click',e=>{
+  if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left){panel.close();return}
+  const a=e.target.closest('a');if(!a)return;
+  const destino=by(a.hash.slice(1));panel.close();
+  
+  const foco=destino.querySelector('h2,summary,a')||destino;
+  if(!foco.matches('summary,a'))foco.tabIndex=-1;
+  foco.focus({preventScroll:true});
+ });
+ actualizar();
+})();
+</script>
+
+
+
+

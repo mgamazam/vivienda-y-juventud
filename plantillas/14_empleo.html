@@ -1,0 +1,79 @@
+<style>
+#vuelta{display:block;width:min(100%,360px);margin:16px 0}
+#capitulo4 .vineta{display:none}
+#capitulo4 h3{margin:0 0 12px}
+#vistaE{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#capitulo4 .filaE{display:block;text-align:left;background:transparent;color:var(--c);padding:7px 0;width:100%;border:0;border-radius:0;font:15px Arial;box-shadow:none}
+#capitulo4 .filaE:hover,#capitulo4 .filaE:focus-visible{background:#f6ead9;outline:1px solid #ad8062}
+.filaE strong{float:right}.filaE.trabajo,.filaE.trabajo strong{color:#a43f25!important;font-weight:bold!important}
+.ejeE,.filaE i{display:block;position:relative;margin:0 9px}
+.ejeE{display:flex;justify-content:space-between;font:12px Arial;color:#405951;margin-top:12px}
+.filaE i{height:2px;background:#dfdacd;margin-block:12px 4px}
+.filaE i:before{content:'';position:absolute;left:var(--ref);bottom:-12px;height:60px;border-left:1.5px dashed #73624a}
+.filaE:first-child i:before{height:28px}
+.filaE em{display:block;height:2px;background:currentColor;width:var(--pos);position:relative}
+.filaE em:after{content:'';position:absolute;right:-6px;top:-5px;width:12px;height:12px;background:currentColor;border-radius:50%;box-shadow:0 0 0 2px #fffaf1}
+.filaE.trabajo em:after{border-radius:1px;transform:rotate(45deg)}
+#infoE{font-size:15px;padding:12px;background:#f6ead9;border-left:3px solid #aa472c;margin:12px 0;min-height:4em}
+@media(prefers-reduced-motion:no-preference){
+.entra #vuelta .personaE{animation:volverE 1.65s ease-out both}
+.entra #vuelta .piernaE{transform-origin:158px 115px;animation:pasoE .32s ease-in-out alternate 5}
+.entra #vuelta .luzE{animation:luzE .45s 1.35s both}
+#capitulo4.entra .big{animation:llegar .6s .45s both}
+.entra .filaE em{animation:puntoE .8s ease-out both}
+@keyframes volverE{from{transform:translateX(-104px)}}
+@keyframes pasoE{50%{transform:rotate(23deg)}}
+@keyframes luzE{from{fill:#23524a}to{fill:#ffdc81}}
+@keyframes puntoE{from{width:0}}
+}
+</style>
+<script>
+(()=>{
+const cap=document.querySelector('#capitulo4'),chart=cap.querySelector('.chart');
+cap.querySelector('p').textContent='De cada diez jóvenes que trabajan y viven con sus padres, cuatro señalan como principal motivo que no pueden pagar el alquiler, afrontar la entrada o conseguir una hipoteca.';
+cap.firstElementChild.insertAdjacentHTML('beforeend',`<svg id="vuelta" viewBox="0 0 360 160" aria-hidden="true">
+<circle cx="115" cy="82" r="67" fill="#10383b"/>
+<path fill="#ffe1a3" d="M92 32a19 19 0 1 0 19 28A21 21 0 0 1 92 32"/>
+<path stroke="#fbe8c7" stroke-width="1.5" d="M131 35h9m-4.5-4v8M67 71h5m-2.5-3v6M151 64h7m-3.5-4v8"/>
+<circle cx="112" cy="21" r="1.4" fill="#ffe1a3"/><circle cx="119" cy="61" r="1" fill="#ffe1a3"/>
+<path fill="#547e72" d="M37 148V101H83V77H122V93H182V148"/>
+<path class="noche25" fill="#ffdd91" d="M49 111h10v13H49ZM94 89h10v13H94ZM124 107h10v13H124Z"/>
+<path fill="#d5794d" d="M174 148V36H312V148"/><path fill="#f1af76" d="M167 35V26H321V35M205 26V9H235V26"/>
+<path fill="#174a42" d="M191 148V97a21 21 0 0 1 42 0v51"/><circle cx="223" cy="117" r="2.6" fill="#ffda87"/>
+<rect class="luzE" x="254" y="52" width="38" height="51" fill="#ffdc81"/>
+<path stroke="#174a42" stroke-width="4" d="M273 52V103M254 73H292M248 104H298"/>
+<path fill="#174a42" d="M310 128Q287 93 305 88L316 116Q325 73 334 94L319 129"/><path fill="#aa4228" d="M299 125H327L322 147H304"/>
+<path stroke="#efbe8f" stroke-width="3" d="M17 149H345"/><g class="personaE"><g stroke="#102e2a" stroke-width="8" stroke-linecap="round"><path d="M161 115L170 144"/><path class="piernaE" d="M158 115L150 144"/></g>
+<circle cx="161" cy="72" r="11" fill="#bf653e"/><path fill="#102e2a" d="M171 68Q161 46 147 67L138 91H156L162 67"/>
+<path fill="#ad432a" d="M140 118L150 86Q158 76 168 85L177 118"/>
+<path stroke="#f0aa68" stroke-width="5" fill="none" d="M157 85L164 101L181 94"/><rect x="134" y="100" width="23" height="18" rx="4" fill="#102e2a"/><path stroke="#21554b" fill="none" stroke-width="3" d="M144 104L155 84"/></g></svg>`);
+chart.innerHTML=`<h3>¿Quién señala una barrera económica?</h3>
+<div id="vistaE"><button>Situación laboral</button><button>Quienes trabajan por edad</button></div>
+<small id="refE"></small><div id="puntosE"></div><div class="ejeE"><span>0 %</span><span>20 %</span><span>40 %</span><span>60 %</span><span>80 %</span></div>
+<div id="infoE" aria-live="polite"></div><small id="notaE"></small>
+<details><summary>¿Qué obstáculo citan quienes trabajan?</summary><p>El 28,9 % señala el alquiler, el 9,8 % la entrada y el 1,8 % los requisitos de la hipoteca.</p></details>
+<a href="#rentas" style="display:block;margin-top:18px;font-size:15px">¿Qué papel juega la renta familiar? ↓</a>`;
+const datos=@@EMPLEO@@,ref=datos.find(t=>!t.perfil.empleo).principal.porcentaje;
+const num=x=>x.toFixed(1).replace('.',','),el=id=>document.getElementById(id);
+el('refE').textContent='La línea discontinua indica la media general del '+num(ref)+' % entre jóvenes de 18 a 34 años que viven con sus padres.';
+const botones=[...el('vistaE').children];
+function vista(edad){
+ botones.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===edad)));
+ const filas=datos.filter(t=>t.perfil.empleo&&Number(!!t.perfil.edad)===edad).sort((a,b)=>edad?a.perfil.edad.localeCompare(b.perfil.edad):b.principal.porcentaje-a.principal.porcentaje);
+ const panel=el('puntosE'),info=el('infoE');
+ panel.replaceChildren();panel.style.setProperty('--ref',ref/0.8+'%');
+ info.textContent=edad?'Entre quienes trabajan, el porcentaje es '+num(filas[1].principal.porcentaje-filas[0].principal.porcentaje)+' puntos mayor en el grupo de 26 a 34 años.':'Elige un grupo para comparar su porcentaje con la media general.';
+ filas.forEach(t=>{
+ const v=t.principal.porcentaje,d=v-ref,nombre=edad?t.perfil.edad.replace('-',' a ')+' años':t.perfil.empleo;
+ const b=document.createElement('button');
+ b.className='filaE'+(nombre==='Trabaja'?' trabajo':'');
+ b.style.setProperty('--pos',v/0.8+'%');
+ b.innerHTML='<strong>'+num(v)+' %</strong>'+nombre+(t.n<150?' *':'')+'<i><em></em></i>';
+ b.onfocus=b.onclick=b.onpointerenter=()=>info.textContent=nombre+' - '+t.n.toLocaleString('de-DE')+' respuestas. '+num(Math.abs(d))+' puntos porcentuales '+(d>0?'por encima':'por debajo')+' de la media general.';
+ panel.append(b);
+ });
+ el('notaE').textContent=edad?'Porcentajes ponderados de jóvenes que trabajan y conviven con sus progenitores.':'* Grupos con menos de 150 respuestas. Sus resultados deben interpretarse con cautela.';
+}
+botones.forEach((b,i)=>b.onclick=()=>vista(i));vista(0);
+})();
+</script>

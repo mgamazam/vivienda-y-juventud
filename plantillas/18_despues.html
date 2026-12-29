@@ -1,0 +1,120 @@
+<style>
+#despues{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:start;color:#174a42}
+#despues h2{line-height:1.04;margin:16px 0}
+#despues p{margin:12px 0}#despues small{color:#405951;display:block;font:14px/1.55 Arial}
+#despues #tiempo8{width:min(100%,365px);margin:18px auto;pointer-events:none}
+#tiempo8 circle{stroke:none}
+#panel8{background:#fffaf1;border:1px solid #e6d9c6;border-radius:20px;padding:clamp(16px,2.4vw,36px);min-width:0;box-shadow:0 6px 0 #e9dac54d}
+#panel8 h3{margin:18px 0 10px;font: bold 21px/1.25 Arial}
+#selector8{display:flex;flex-wrap:wrap;gap:6px}
+#selector8 button{padding:10px 12px;font-size:14px;margin:0}
+#selector8 [aria-pressed=false]{background:#eee9dd;color:#174a42}
+#barrio8{position:relative;margin:32px 0 48px 45px;height:clamp(265px,24vw,345px);display:flex;justify-content:space-around;border-bottom:2px solid #174a42}
+#barrio8 .guia8{position:absolute;width:100%;border-top:1px solid #dedacc;pointer-events:none}
+.guia8 span{position:absolute;right:102%;top:-8px;white-space:nowrap;font:13px Arial;color:#405951}
+#barrio8 button{position:relative;display:block;width:25%;border:none;padding:0;overflow:visible;margin:0;background:transparent;color:#174a42;box-shadow:none;border-radius:0;font: bold 15px Arial}
+#barrio8 button:last-child{color:#aa4126}
+#barrio8 button:hover,#barrio8 button:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
+#barrio8 button[aria-pressed=true] .edad8{text-decoration:underline;text-underline-offset:5px}
+.edad8,.valor8{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.edad8{top:calc(100% + 10px);font-size:14px}
+.valor8{bottom:calc(100% + 6px);font-size:clamp(15px,1.55vw,21px)}
+.altura8{position:absolute;bottom:0;left:0;width:100%;height:var(--alto)}
+.casa8{display:block;position:absolute;inset:0;background:currentColor;border-top:4px solid #123833;overflow:hidden}
+#barrio8 button:last-child .casa8{border-color:#80331f}
+.casa8{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;padding:0 6%;align-items:center;justify-items:center}
+.casa8 i{width:44%;height:57%;background:#ffe5b6;border-radius:8px 8px 0 0;box-shadow:inset 0 -2px #e6a16c;position:relative}
+.casa8 i:before{content:'';position:absolute;left:46%;top:0;width:1px;height:100%;background:currentColor}
+.casa8 i:nth-last-child(2){height:78%;width:64%;align-self:end;background:#102f2e;box-shadow:none}
+.casa8 i:nth-last-child(2):before{background:#ffcf80;width:3px;height:3px;border-radius:50%;top:50%;left:77%}
+#dato8{background:#f6ead9;font:15px/1.45 Arial;padding:12px;border-left:3px solid #a7482a;margin:15px 0}
+#panel8 details{font-size:15px}#panel8 summary{cursor:pointer}
+#despues .enlace8{display:block;font-size:16px;margin-top:18px}
+@media(max-width:780px){#despues{display:block}#panel8{margin-top:22px}#despues #tiempo8{width:min(100%,275px)}}
+@media(max-width:520px){#barrio8{margin-left:36px}#selector8 button{font-size:13px;padding:9px}#barrio8 .edad8{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+#despues .altura8{height:0;transition:height .85s cubic-bezier(.25,.7,.25,1)}
+#despues.visto8 .altura8{height:var(--alto)}
+.visto8 .mes8{transform-origin:231px 56px;animation:mes8 .68s ease-in var(--t) forwards}
+.visto8 .rama8{transform-origin:284px 150px;animation:crece8 2.4s ease-out both}
+.visto8 .cielo8{animation:luz8 2.6s ease both}
+@keyframes mes8{to{transform:skewX(-18deg) translateY(28px);opacity:0}}
+@keyframes crece8{from{transform:scale(.48)}}
+@keyframes luz8{from{fill:#b4d7d4}to{fill:#f6c484}}
+}
+</style>
+<section class="extra" id="despues"><div><span class="k">08 / Edad y vivienda</span>
+<h2>¿Y después de los 34?</h2>
+<p>¿Sigue siendo el precio un obstáculo entre los 35 y los 44 años? También podemos mirar qué ocurre cuando toca pagar el alquiler.</p>
+<div class="big" id="cifra8"></div><p id="lectura8" aria-live="polite"></p>
+<small>Comparamos grupos de edad de la ECV 2025. No seguimos a las mismas personas a lo largo del tiempo.</small>
+<svg id="tiempo8" viewBox="0 0 360 207" aria-hidden="true">
+<defs>
+<clipPath id="arco8"><path d="M37 180V93a76 76 0 0 1 152 0v87Z"/></clipPath>
+<g id="hoja8"><rect x="212" y="58" width="50" height="43" fill="#fffcf4"/><path stroke="#b65b39" stroke-width="4" stroke-dasharray="4 4" d="M219 69H256M219 78H256M219 87H240"/></g>
+</defs>
+<path d="M16 191V95a96 96 0 0 1 192 0V35H329V191Z" fill="#f3dbb7"/>
+<g clip-path="url(#arco8)"><rect class="cielo8" width="200" height="180" fill="#f6c484"/><circle cx="149" cy="68" r="22" fill="#fff1ba"/>
+<path fill="#d4764c" d="M20 180V119H65V95H93V123H159V99H201V180Z"/>
+<path fill="#f6c896" d="M36 181V134H77V151H155V120H194V180Z"/>
+<path stroke="#23564c" stroke-width="6" d="M113 5V181M34 89H195"/>
+</g>
+<path d="M37 180V93a76 76 0 0 1 152 0v87" fill="none" stroke="#174a42" stroke-width="6"/>
+<path fill="#a9452c" d="M60 187Q57 139 81 129L111 124Q135 126 140 151L165 166L156 179H123V190Z"/>
+<path d="M102 129L106 104L125 109L115 135Z" fill="#b96340"/>
+<path d="M98 85Q132 77 132 102L138 111L132 113Q131 128 111 120Z" fill="#d98b60"/>
+<path fill="#183f38" d="M129 92Q120 68 96 77Q78 83 80 105L61 141Q87 145 104 130L111 106L115 90Z"/>
+<circle cx="126" cy="102" r="1.7" fill="#183f38"/>
+<path stroke="#d98b60" stroke-linecap="round" stroke-width="9" d="M150 172L142 137L132 122"/>
+<path fill="#db995e" d="M209 50H265V105H209Z"/>
+<use href="#hoja8"/><g class="mes8" style="--t:1s"><use href="#hoja8"/></g><g class="mes8" style="--t:.45s"><use href="#hoja8"/></g>
+<path stroke="#ad4426" stroke-width="10" d="M209 54H265"/><path stroke="#174a42" stroke-width="3" d="M221 44V55M253 44V55"/>
+<g class="rama8"><path stroke="#17554a" stroke-width="3" fill="none" d="M284 155Q290 115 308 77M289 130L267 111M294 112L316 100"/>
+<path fill="#21594b" d="M304 89Q278 64 310 50Q323 68 304 89M287 130Q253 133 250 110Q271 103 287 130M296 109Q306 79 333 91Q323 113 296 109"/>
+<path fill="#68916a" d="M297 108Q273 103 274 79Q295 78 297 108M287 142Q299 115 325 124Q311 146 287 142"/></g>
+<path fill="#b75030" d="M258 148H312L304 187H266Z"/><path stroke="#d9784e" stroke-width="8" d="M255 149H315"/>
+<path stroke="#174a42" stroke-width="6" d="M9 190H348"/></svg>
+<a href="#contraste" class="enlace8">¿Qué cambia según dónde vivimos? ↓</a></div>
+<div id="panel8"><div id="selector8" role="group" aria-label="Situación de vivienda"><button>Buscar vivienda</button><button>Pagar el alquiler</button></div>
+<h3 id="pregunta8"></h3><small id="base8"></small>
+<div id="barrio8" role="group" aria-labelledby="pregunta8"></div>
+<div id="dato8" aria-live="polite"></div>
+<small>Porcentajes ponderados. Cada pregunta tiene su propio grupo de participantes. Compara los edificios dentro de cada vista.</small>
+<details id="otros8"><summary>¿Y los requisitos de acceso?</summary><p>Entre quienes buscaron sin mudarse, estas personas señalaron como principal motivo no reunir los requisitos para comprar o alquilar.</p><div id="requisitos"></div></details>
+</div></section>
+<!--LOGICA-->
+const seccion8=id('despues'),bloque8=id('barrio8'),grupos8=Object.entries(ed);
+for(let n=0;n<=80;n+=20){
+ const guia=document.createElement('span');guia.className='guia8';guia.style.bottom=n/0.8+'%';guia.innerHTML='<span>'+n+' %</span>';bloque8.append(guia);
+}
+let seleccion8=null;
+const elegir8=j=>{
+ seleccion8=j;
+ edificios8.forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)));
+ id('dato8').textContent=j===null?'Elige un edificio para consultar las respuestas de ese grupo.':edificios8[j].getAttribute('aria-label');
+};
+const edificios8=grupos8.map(([edad],j)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span class="altura8"><span class="valor8"></span><span class="casa8"></span></span><span class="edad8">'+edad+' años</span>';
+ b.onpointerenter=b.onfocus=b.onclick=()=>elegir8(j);bloque8.append(b);return b;
+});
+const controles8=[...id('selector8').children];
+function vista8(pago){
+
+ controles8.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===pago)));
+ id('pregunta8').textContent=pago?'¿Quién tuvo dificultades económicas para pagar el alquiler?':'¿Quién señaló el precio como principal motivo para no mudarse?';
+ id('base8').textContent=pago?'Personas que respondieron sobre el pago del alquiler de su vivienda habitual en los últimos doce meses.':'Personas que buscaron activamente otra vivienda en los últimos doce meses y no se mudaron.';
+ edificios8.forEach((b,j)=>{
+ const [edad,d]=grupos8[j],v=d[pago?'pago':'precio'],porcentaje=fmt(v.pct)+' %';
+ b.querySelector('.casa8').innerHTML='<i></i>'.repeat(pago?3:24);
+ b.style.setProperty('--alto',v.pct/.8+'%');
+ b.querySelector('.valor8').textContent=porcentaje;
+ b.setAttribute('aria-label',edad+' años - '+v.n.toLocaleString('de-DE')+' respuestas válidas. El '+porcentaje+(pago?' declaró dificultades para pagar el alquiler.':' señaló el precio como principal obstáculo.'));
+ if(j===2)id('cifra8').textContent=porcentaje;
+ });
+ id('lectura8').textContent=pago?'Entre los 35 y los 44 años, alrededor de una de cada ocho personas que respondieron sobre el alquiler tuvo dificultades para pagarlo. La cifra es muy parecida a la del grupo de 26 a 34 años.':'Casi siete de cada diez personas de 35 a 44 años que buscaron vivienda sin mudarse señalaron el precio como principal obstáculo.';
+ id('otros8').hidden=!!pago;
+ elegir8(seleccion8);
+}
+controles8.forEach((b,j)=>b.onclick=()=>vista8(j));vista8(0);
+for(const [target,key] of [['requisitos','requisitos']]){

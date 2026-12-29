@@ -1,0 +1,19 @@
+<style>
+.cap .paso27{display:block;width:fit-content;margin:20px 0 0;font:bold 15px/1.65 Arial;color:#174a42;text-decoration:underline;text-underline-offset:4px;padding-block:5px}
+#capitulo4 .paso27{color:#ffcca3}
+.paso27:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:780px){.cap>.paso27{grid-column:1/-1;font-size:14px}}
+</style>
+<script>
+(()=>{
+ const destinos=['convivir','motivos','comparar','capitulo4','rentas','genero'];
+ const movil=matchMedia('(max-width:780px)');
+ const pasos=['¿Por qué seguimos en casa?','¿Cambian los motivos con la edad?','¿Y si ya tienes trabajo?','¿Qué papel juega la renta del hogar?','¿Hay diferencias entre mujeres y hombres?'].map((texto,i)=>{
+ const cap=document.getElementById(destinos[i]),a=document.createElement('a');
+ a.className='paso27';a.href='#'+destinos[i+1];a.textContent=texto+' ↓';
+ return ()=> (movil.matches?cap:cap.firstElementChild).append(a)
+ });
+ const ajustar=()=>pasos.forEach(f=>f());
+ ajustar();movil.addEventListener('change',ajustar)
+})();
+</script>
