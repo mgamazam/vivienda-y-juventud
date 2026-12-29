@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.zip
+*.sav
+*.dta
+*.csv
+!datos/Precios_2025.csv
+microdatos/
+datos_2025/
+05_nuts.geojson
+NUTS_RG_*.geojson
+.venv/
+.DS_Store
+Thumbs.db
